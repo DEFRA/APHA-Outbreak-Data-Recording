@@ -181,7 +181,7 @@
               <OutArgument x:TypeArguments="sd:DataRow">[rowStockNDOMS]</OutArgument>
             </Assign.To>
             <Assign.Value>
-              <InArgument x:TypeArguments="sd:DataRow">[in_dtStockNDOMS.Select("Species = '"+io_rowStockForm("Species").ToString+"'")(0)]</InArgument>
+              <InArgument x:TypeArguments="sd:DataRow">[in_dtStockNDOMS.Select("Species = '"+io_rowStockForm("Species").ToString.Trim+"'")(0)]</InArgument>
             </Assign.Value>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">

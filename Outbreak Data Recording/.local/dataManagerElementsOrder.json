@@ -18,16 +18,11 @@
       "Path": "Main.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "g_arrCaseID&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_Config&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_swProcessingTimer&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_intExitPoint&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_TransactionItem&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_arrCaseID&e93a6ef4-6146-486d-8fa0-787104d09e2c",
-        "g_Config&e93a6ef4-6146-486d-8fa0-787104d09e2c",
-        "g_swProcessingTimer&e93a6ef4-6146-486d-8fa0-787104d09e2c",
-        "g_intExitPoint&e93a6ef4-6146-486d-8fa0-787104d09e2c",
-        "g_TransactionItem&e93a6ef4-6146-486d-8fa0-787104d09e2c",
+        "g_arrCaseID&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_Config&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_swProcessingTimer&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_intExitPoint&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_TransactionItem&548737a8-43f2-4d13-a030-25611bb5e08f",
         "dtKeywords&StateMachine_1",
         "strPremStat&Sequence_17",
         "SystemException&StateMachine_1",
@@ -85,11 +80,11 @@
       "Path": "Process/Process Transaction.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "g_arrCaseID&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_Config&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_swProcessingTimer&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_intExitPoint&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_TransactionItem&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
+        "g_arrCaseID&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_Config&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_swProcessingTimer&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_intExitPoint&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_TransactionItem&548737a8-43f2-4d13-a030-25611bb5e08f",
         "strDocText&Flowchart_1",
         "strFormType&Flowchart_1",
         "dictFormValues&Flowchart_1",
@@ -105,6 +100,7 @@
         "dtFormValues&Sequence_8",
         "strSpecies&Sequence_65",
         "strSPOLSpecies&Sequence_65",
+        "boolIsBird&Sequence_65",
         "strStockFormUnprocessed&Sequence_33",
         "strStockNDOMSUnprocessed&Sequence_33",
         "strPopUpText&Sequence_33",
@@ -131,14 +127,14 @@
       "AddedNamespaces": null
     },
     {
-      "Path": "Process/Process Subflows/Read stock table 195, 196, 197.xaml",
+      "Path": "Process/Process Subflows/OLD Read stock table 195, 196, 197.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "g_arrCaseID&Sequence_89",
-        "g_Config&Sequence_89",
-        "g_swProcessingTimer&Sequence_89",
-        "g_intExitPoint&Sequence_89",
-        "g_TransactionItem&Sequence_89",
+        "g_arrCaseID&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_Config&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_swProcessingTimer&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_intExitPoint&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_TransactionItem&548737a8-43f2-4d13-a030-25611bb5e08f",
         "intCount&Sequence_1",
         "strType&Sequence_1",
         "strBird&Sequence_1",
@@ -158,6 +154,11 @@
       "Path": "Process/Process Subflows/Read stock table 644.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
+        "g_arrCaseID&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_Config&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_swProcessingTimer&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_intExitPoint&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_TransactionItem&548737a8-43f2-4d13-a030-25611bb5e08f",
         "g_arrCaseID&855be99d-7f1c-4288-a1f5-58eb75d0911d",
         "g_Config&855be99d-7f1c-4288-a1f5-58eb75d0911d",
         "g_swProcessingTimer&855be99d-7f1c-4288-a1f5-58eb75d0911d",
@@ -271,17 +272,18 @@
       "Path": "Process/Process Subflows/Edit NDOMS visit details.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "g_arrCaseID&Sequence_89",
-        "g_Config&Sequence_89",
-        "g_swProcessingTimer&Sequence_89",
-        "g_intExitPoint&Sequence_89",
-        "g_TransactionItem&Sequence_89"
+        "g_arrCaseID&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_Config&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_swProcessingTimer&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_intExitPoint&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_TransactionItem&14dd586b-2871-40ab-8712-e54c4ea3cc6f"
       ],
       "ArgumentsSectionElementsOrder": [
-        "in_strComments",
-        "in_strVetName",
-        "in_strVisitTime",
-        "in_strVisitDate"
+        "in_dictFormValues",
+        "in_dtStockForm",
+        "in_strDisease",
+        "in_strFormType",
+        "in_dtKeywords"
       ],
       "ConstantsSectionElementsOrder": [],
       "AddedNamespaces": null
@@ -290,11 +292,11 @@
       "Path": "Process/Process Subflows/Navigate to NDOMS visit details.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "g_arrCaseID&c71fcd63-22ef-4699-b62f-1d8404590434",
-        "g_Config&c71fcd63-22ef-4699-b62f-1d8404590434",
-        "g_swProcessingTimer&c71fcd63-22ef-4699-b62f-1d8404590434",
-        "g_intExitPoint&c71fcd63-22ef-4699-b62f-1d8404590434",
-        "g_TransactionItem&c71fcd63-22ef-4699-b62f-1d8404590434",
+        "g_arrCaseID&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_Config&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_swProcessingTimer&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_intExitPoint&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_TransactionItem&548737a8-43f2-4d13-a030-25611bb5e08f",
         "dtVisits&Sequence_2"
       ],
       "ArgumentsSectionElementsOrder": [
@@ -341,11 +343,11 @@
       "Path": "Process/Process Subflows/Check Species.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "g_arrCaseID&53dcb67f-9592-4a39-9cbe-0654a7e19146",
-        "g_Config&53dcb67f-9592-4a39-9cbe-0654a7e19146",
-        "g_swProcessingTimer&53dcb67f-9592-4a39-9cbe-0654a7e19146",
-        "g_intExitPoint&53dcb67f-9592-4a39-9cbe-0654a7e19146",
-        "g_TransactionItem&53dcb67f-9592-4a39-9cbe-0654a7e19146",
+        "g_arrCaseID&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_Config&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_swProcessingTimer&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_intExitPoint&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_TransactionItem&548737a8-43f2-4d13-a030-25611bb5e08f",
         "strButtonSelected&Flowchart_1",
         "boolDismissed&Flowchart_1",
         "rowBird&Flowchart_1",
@@ -353,6 +355,7 @@
         "listTerms&Sequence_9"
       ],
       "ArgumentsSectionElementsOrder": [
+        "out_boolIsBird",
         "out_strSPOLSpecies",
         "io_strSpecies",
         "in_dtSpecies"
@@ -364,11 +367,11 @@
       "Path": "Process/Process Subflows/Compare form stock with NDOMS.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "g_arrCaseID&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_Config&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_swProcessingTimer&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_intExitPoint&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_TransactionItem&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
+        "g_arrCaseID&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_Config&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_swProcessingTimer&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_intExitPoint&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_TransactionItem&548737a8-43f2-4d13-a030-25611bb5e08f",
         "strSpecies&Sequence_24",
         "strSpecies&Sequence_23",
         "strSpecies&Sequence_8",
@@ -462,11 +465,12 @@
       "Path": "Process/Process Subflows/Update Sharepoint.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "g_arrCaseID&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_Config&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_swProcessingTimer&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_intExitPoint&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_TransactionItem&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
+        "g_arrCaseID&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_Config&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_swProcessingTimer&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_intExitPoint&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_TransactionItem&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "intTotalBirds&Sequence_37",
         "strUsername&Sequence_1",
         "sstrPassword&Sequence_1",
         "intListItemID&Sequence_1",
@@ -488,11 +492,11 @@
         "diUploadPath&Sequence_23"
       ],
       "ArgumentsSectionElementsOrder": [
-        "in_dtKeywords",
-        "in_strFormType",
         "in_dictFormValues",
         "in_dtStockForm",
-        "in_strDisease"
+        "in_strDisease",
+        "in_strFormType",
+        "in_dtKeywords"
       ],
       "ConstantsSectionElementsOrder": [],
       "AddedNamespaces": null
@@ -529,6 +533,11 @@
       "Path": "Process/Process Subflows/tc01 Add New Form.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
+        "g_arrCaseID&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_Config&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_swProcessingTimer&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_intExitPoint&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_TransactionItem&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
         "boolDateTimeParsed&Sequence_7",
         "datetimeVisit&Sequence_7",
         "dictFormValues&Sequence_1",
@@ -584,12 +593,13 @@
       "Path": "Process/Process Subflows/tc01 Update Sharepoint.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
+        "dtStock&Sequence_1",
+        "g_arrCaseID&460dacf7-c55f-4599-bdd6-7c1dbcf4d1c0",
+        "g_Config&460dacf7-c55f-4599-bdd6-7c1dbcf4d1c0",
+        "g_swProcessingTimer&460dacf7-c55f-4599-bdd6-7c1dbcf4d1c0",
+        "g_intExitPoint&460dacf7-c55f-4599-bdd6-7c1dbcf4d1c0",
+        "g_TransactionItem&460dacf7-c55f-4599-bdd6-7c1dbcf4d1c0",
         "dtKeywords&Sequence_1",
-        "g_arrCaseID&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_Config&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_swProcessingTimer&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_intExitPoint&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_TransactionItem&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
         "dictFormValues&Sequence_1"
       ],
       "ArgumentsSectionElementsOrder": [],
@@ -619,11 +629,13 @@
       "Path": "Process/Process Subflows/tc01 Read stock table 195, 196, 197.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "g_arrCaseID&Sequence_89",
-        "g_Config&Sequence_89",
-        "g_swProcessingTimer&Sequence_89",
-        "g_intExitPoint&Sequence_89",
-        "g_TransactionItem&Sequence_89"
+        "g_arrCaseID&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_Config&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_swProcessingTimer&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_intExitPoint&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_TransactionItem&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "dtStockTable&Sequence_3",
+        "strDocText&Sequence_1"
       ],
       "ArgumentsSectionElementsOrder": [],
       "ConstantsSectionElementsOrder": [],
@@ -714,6 +726,11 @@
       "Path": "Process/Process Subflows/Determine Premise Type and Status.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
+        "g_arrCaseID&460dacf7-c55f-4599-bdd6-7c1dbcf4d1c0",
+        "g_Config&460dacf7-c55f-4599-bdd6-7c1dbcf4d1c0",
+        "g_swProcessingTimer&460dacf7-c55f-4599-bdd6-7c1dbcf4d1c0",
+        "g_intExitPoint&460dacf7-c55f-4599-bdd6-7c1dbcf4d1c0",
+        "g_TransactionItem&460dacf7-c55f-4599-bdd6-7c1dbcf4d1c0",
         "g_arrCaseID&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
         "g_Config&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
         "g_swProcessingTimer&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
@@ -751,11 +768,11 @@
       "Path": "Process/Process Subflows/Update Numbered Visit Columns.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "g_arrCaseID&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_Config&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_swProcessingTimer&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_intExitPoint&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
-        "g_TransactionItem&0c8ede3f-2d45-45fb-a1d9-70e5145b0fc0",
+        "g_arrCaseID&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_Config&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_swProcessingTimer&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_intExitPoint&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_TransactionItem&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
         "intIndex&Flowchart_1"
       ],
       "ArgumentsSectionElementsOrder": [
@@ -768,39 +785,69 @@
       "AddedNamespaces": null
     },
     {
-      "Path": "Sequence.xaml",
+      "Path": "Process/Process Subflows/tc02 Update Sharepoint (EXD197).xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "dtTotals&Sequence_1",
-        "dtStock&Sequence_1",
-        "g_arrCaseID&53dcb67f-9592-4a39-9cbe-0654a7e19146",
-        "g_Config&53dcb67f-9592-4a39-9cbe-0654a7e19146",
-        "g_swProcessingTimer&53dcb67f-9592-4a39-9cbe-0654a7e19146",
-        "g_intExitPoint&53dcb67f-9592-4a39-9cbe-0654a7e19146",
-        "g_TransactionItem&53dcb67f-9592-4a39-9cbe-0654a7e19146"
+        "dtSpecies&Sequence_2",
+        "strSpecies&Sequence_10",
+        "strSPOLSpecies&Sequence_10",
+        "boolIsBird&Sequence_10",
+        "boolDateParsed&Sequence_8",
+        "dtStockForm&Sequence_1",
+        "strFormType&Sequence_1",
+        "strDocText&Sequence_2",
+        "dateVisit&Sequence_6",
+        "g_arrCaseID&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_Config&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_swProcessingTimer&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_intExitPoint&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_TransactionItem&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "dictFormValues&Sequence_1",
+        "dtKeywords&Sequence_1",
+        "dtStock&Sequence_1"
       ],
       "ArgumentsSectionElementsOrder": [],
       "ConstantsSectionElementsOrder": [],
       "AddedNamespaces": null
     },
     {
-      "Path": "Sequence2.xaml",
+      "Path": "Process/Process Subflows/tc02 Edit NDOMS vist details - EXD197.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
-        "dtTable&Sequence_14",
-        "strPageNumber&Sequence_14",
-        "uiPDF&Sequence_1",
-        "uiTableRow&Sequence_1",
-        "boolTableFound&Sequence_1",
-        "intPageCount&Sequence_1",
-        "strFileName&Sequence_1",
-        "g_arrCaseID&d050e0b3-4dca-441d-a12a-9dac4f29309f",
-        "g_Config&d050e0b3-4dca-441d-a12a-9dac4f29309f",
-        "g_swProcessingTimer&d050e0b3-4dca-441d-a12a-9dac4f29309f",
-        "g_intExitPoint&d050e0b3-4dca-441d-a12a-9dac4f29309f",
-        "g_TransactionItem&d050e0b3-4dca-441d-a12a-9dac4f29309f"
+        "g_arrCaseID&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_Config&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_swProcessingTimer&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_intExitPoint&14dd586b-2871-40ab-8712-e54c4ea3cc6f",
+        "g_TransactionItem&14dd586b-2871-40ab-8712-e54c4ea3cc6f"
       ],
-      "ArgumentsSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [
+        "in_strVisitDate",
+        "in_strVisitTime",
+        "in_strVetName",
+        "in_strComments"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Process/Process Subflows/Read stock table 195, 196, 197.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "g_arrCaseID&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_Config&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_swProcessingTimer&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_intExitPoint&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "g_TransactionItem&548737a8-43f2-4d13-a030-25611bb5e08f",
+        "strStockTable&Sequence_1",
+        "arrRows&Sequence_1",
+        "strNumber&Sequence_1",
+        "intCount&Sequence_1",
+        "arrCols&Sequence_2"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_strDocText",
+        "out_dtStockTable"
+      ],
       "ConstantsSectionElementsOrder": [],
       "AddedNamespaces": null
     }

@@ -87,6 +87,7 @@
       <x:String>System.Numerics</x:String>
       <x:String>UiPath.MicrosoftOffice365</x:String>
       <x:String>System.Runtime.CompilerServices</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -198,6 +199,7 @@
       <AssemblyReference>System.Diagnostics.TextWriterTraceListener</AssemblyReference>
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
       <AssemblyReference>System.Runtime.CompilerServices.VisualC</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <sap:WorkflowViewStateService.ViewState>
@@ -206,7 +208,7 @@
       <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence DisplayName="Update_Sharepoint" sap:VirtualizedContainerService.HintSize="1451.6000000000001,10675.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Update_Sharepoint" sap:VirtualizedContainerService.HintSize="1451.6000000000001,9278.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="strUsername" />
       <Variable x:TypeArguments="ss:SecureString" Name="sstrPassword" />
@@ -231,7 +233,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:GetRobotCredential>
-    <Switch x:TypeArguments="x:String" DisplayName="Switch - set Sharepoint locations based on disease" Expression="[in_strDisease]" sap:VirtualizedContainerService.HintSize="777.6,85.2" sap2010:WorkflowViewState.IdRef="Switch`1_2">
+    <Switch x:TypeArguments="x:String" DisplayName="Switch - set Sharepoint locations based on disease" Expression="[in_strDisease]" sap:VirtualizedContainerService.HintSize="777.6,56.8" sap2010:WorkflowViewState.IdRef="Switch`1_2">
       <Switch.Default>
         <Throw DisplayName="Throw BRE - disease not recognised" Exception="[new BusinessRuleException(&quot;Disease '&quot;+in_strDisease+&quot;' is not currently supported by this automation. The automation is currently compatible for Avian Influenza and Bluetongue.&quot;)]" sap:VirtualizedContainerService.HintSize="334,90.8" sap2010:WorkflowViewState.IdRef="Throw_3" />
       </Switch.Default>
@@ -302,7 +304,7 @@
         </ui:MultipleAssign.AssignOperations>
       </ui:MultipleAssign>
     </Switch>
-    <uma:Office365ApplicationScope ApplicationSecret="{x:Null}" BrowserItemFriendlyName="{x:Null}" BrowserItemFullPath="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" BrowserRuntimeItemFriendlyName="{x:Null}" BrowserRuntimeItemFullPath="{x:Null}" BrowserRuntimeItemId="{x:Null}" BrowserRuntimeParentItemId="{x:Null}" CertificateAsBase64="{x:Null}" CertificatePassword="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" Connector="{x:Null}" ContinueOnError="{x:Null}" Folder="{x:Null}" ImpersonatedUserEmailAddress="{x:Null}" ManualRuntimeItemFullPath="{x:Null}" Password="{x:Null}" SecurePassword="{x:Null}" Timeout="{x:Null}" Username="{x:Null}" Account="Please select an account." ApplicationId="[strUsername]" AuthenticationType="ApplicationIdAndSecret" ConfigLocation="PropertiesPanel" DataStoreLocation="DISK" DisplayName="Microsoft 365 Scope" Environment="Global" sap:VirtualizedContainerService.HintSize="777.6,10329.6" sap2010:WorkflowViewState.IdRef="Office365ApplicationScope_1" OAuthApplication="UiPath" RuntimeItemInputMode="Browse" SecureApplicationSecret="[sstrPassword]" TenantId="[g_Config(&quot;TenantID&quot;).ToString]" UseConnectionService="False">
+    <uma:Office365ApplicationScope ApplicationSecret="{x:Null}" BrowserItemFriendlyName="{x:Null}" BrowserItemFullPath="{x:Null}" BrowserItemId="{x:Null}" BrowserParentItemId="{x:Null}" BrowserRuntimeItemFriendlyName="{x:Null}" BrowserRuntimeItemFullPath="{x:Null}" BrowserRuntimeItemId="{x:Null}" BrowserRuntimeParentItemId="{x:Null}" CertificateAsBase64="{x:Null}" CertificatePassword="{x:Null}" ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" Connector="{x:Null}" ContinueOnError="{x:Null}" Folder="{x:Null}" ImpersonatedUserEmailAddress="{x:Null}" ManualRuntimeItemFullPath="{x:Null}" Password="{x:Null}" SecurePassword="{x:Null}" Timeout="{x:Null}" Username="{x:Null}" Account="Please select an account." ApplicationId="[strUsername]" AuthenticationType="ApplicationIdAndSecret" ConfigLocation="PropertiesPanel" DataStoreLocation="DISK" DisplayName="Microsoft 365 Scope" Environment="Global" sap:VirtualizedContainerService.HintSize="777.6,8960.8" sap2010:WorkflowViewState.IdRef="Office365ApplicationScope_1" OAuthApplication="UiPath" RuntimeItemInputMode="Browse" SecureApplicationSecret="[sstrPassword]" TenantId="[g_Config(&quot;TenantID&quot;).ToString]" UseConnectionService="False">
       <uma:Office365ApplicationScope.AuthenticationScopes>
         <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
       </uma:Office365ApplicationScope.AuthenticationScopes>
@@ -311,7 +313,7 @@
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="ParentScope" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="743.6,10084.8" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="743.6,8716" sap2010:WorkflowViewState.IdRef="Sequence_3">
             <Sequence.Variables>
               <Variable x:TypeArguments="umm:Office365SharepointList" Name="spList" />
               <Variable x:TypeArguments="sd:DataTable" Name="dtListItems" />
@@ -322,7 +324,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <TryCatch DisplayName="Try Catch - update master list" sap:VirtualizedContainerService.HintSize="709.6,7569.2" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+            <TryCatch DisplayName="Try Catch - update master list" sap:VirtualizedContainerService.HintSize="709.6,5980" sap2010:WorkflowViewState.IdRef="TryCatch_1">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -330,7 +332,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
               <TryCatch.Try>
-                <Sequence DisplayName="Update master list" sap:VirtualizedContainerService.HintSize="672,7082.8" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                <Sequence DisplayName="Update master list" sap:VirtualizedContainerService.HintSize="672,5528" sap2010:WorkflowViewState.IdRef="Sequence_21">
                   <Sequence.Variables>
                     <Variable x:TypeArguments="x:Boolean" Name="bool197Update" />
                   </Sequence.Variables>
@@ -364,7 +366,7 @@
                       </Sequence>
                     </If.Else>
                   </If>
-                  <umas:ForEachListItem CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="The filter should return only one list item to update unless form is EXD197" DisplayName="For Each List Item" Filter="[&quot;fields/CPH eq '&quot;+in_dictFormValues(&quot;CPH&quot;)+&quot;'&quot;]" sap:VirtualizedContainerService.HintSize="638,5588.4" sap2010:WorkflowViewState.IdRef="ForEachListItem_1" List="[spList]">
+                  <umas:ForEachListItem CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="The filter should return only one list item to update unless form is EXD197" DisplayName="For Each List Item" Filter="[&quot;fields/CPH eq '&quot;+in_dictFormValues(&quot;CPH&quot;)+&quot;'&quot;]" sap:VirtualizedContainerService.HintSize="638,4033.6" sap2010:WorkflowViewState.IdRef="ForEachListItem_1" List="[spList]">
                     <umas:ForEachListItem.Body>
                       <ActivityAction x:TypeArguments="umm:Office365SharepointListItem, x:Int32">
                         <ActivityAction.Argument1>
@@ -373,7 +375,7 @@
                         <ActivityAction.Argument2>
                           <DelegateInArgument x:TypeArguments="x:Int32" Name="ListItemIndex" />
                         </ActivityAction.Argument2>
-                        <Sequence DisplayName="Update fields" sap:VirtualizedContainerService.HintSize="604,5348" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                        <Sequence DisplayName="Update fields" sap:VirtualizedContainerService.HintSize="604,3793.2" sap2010:WorkflowViewState.IdRef="Sequence_5">
                           <Sequence.Variables>
                             <Variable x:TypeArguments="x:Boolean" Name="boolESZ" />
                           </Sequence.Variables>
@@ -382,7 +384,7 @@
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="570,85.2" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="570,56.8" sap2010:WorkflowViewState.IdRef="CommentOut_3">
                             <ui:CommentOut.Body>
                               <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="536,675.6" sap2010:WorkflowViewState.IdRef="Sequence_34">
                                 <sap:WorkflowViewStateService.ViewState>
@@ -444,7 +446,7 @@
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
                           </ui:CommentOut>
-                          <ui:ForEach x:TypeArguments="s:ValueTuple(x:String, x:Int32)" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="This sums the stock table into a tuple collection like so:&#xA;&#xA;e.g.&#xA;A, 1&#xA;A, 2&#xA;B, 1&#xA;A, 10&#xA;B, 5&#xA;&#xA;becomes&#xA;&#xA;A, 13&#xA;B, 6" DisplayName="For Each species type" sap:VirtualizedContainerService.HintSize="570,850.8" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[in_dtStockForm.AsEnumerable.GroupBy(function(x) x(&quot;SPOL species&quot;)).Select(function(y) (SPOLSpecies := y.Key.ToString, Total:=y.Sum(function(z) CInt(z(&quot;Total&quot;)))))]">
+                          <ui:ForEach x:TypeArguments="s:ValueTuple(x:String, x:Int32)" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="This sums the stock table into a tuple collection like so:&#xA;&#xA;e.g.&#xA;A, 1&#xA;A, 2&#xA;B, 1&#xA;A, 10&#xA;B, 5&#xA;&#xA;becomes&#xA;&#xA;A, 13&#xA;B, 6" DisplayName="For Each species type" sap:VirtualizedContainerService.HintSize="570,314.8" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[in_dtStockForm.AsEnumerable.GroupBy(function(x) x(&quot;SPOL species&quot;)).Select(function(y) (SPOLSpecies := y.Key.ToString, Total:=y.Sum(function(z) CInt(z(&quot;Total&quot;)))))]">
                             <ui:ForEach.Body>
                               <ActivityAction x:TypeArguments="s:ValueTuple(x:String, x:Int32)">
                                 <ActivityAction.Argument>
@@ -488,12 +490,12 @@
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
                           </ui:ForEach>
-                          <Sequence DisplayName="Total birds" sap:VirtualizedContainerService.HintSize="570,574.8" sap2010:WorkflowViewState.IdRef="Sequence_37">
+                          <Sequence DisplayName="Total birds" sap:VirtualizedContainerService.HintSize="570,750.4" sap2010:WorkflowViewState.IdRef="Sequence_37">
                             <Sequence.Variables>
                               <Variable x:TypeArguments="x:Int32" Name="intTotalBirds" />
                             </Sequence.Variables>
@@ -510,17 +512,12 @@
                                 <InArgument x:TypeArguments="x:Int32">[in_dtStockForm.AsEnumerable.Where(function(x) CBool(x("IsBird"))).Select(function(y) y("Total")).Sum(function(z) Cint(z))]</InArgument>
                               </Assign.Value>
                             </Assign>
+                            <ui:LogMessage DisplayName="Log Message - total birds" sap:VirtualizedContainerService.HintSize="434,175.6" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Total birds: &quot;+intTotalBirds.ToString]" />
                             <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Find total birds field index" sap:VirtualizedContainerService.HintSize="434,146" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_14" UnSafe="False" WorkflowFileName="Process\Process Subflows\Find Sharepoint Field Index.xaml">
                               <ui:InvokeWorkflowFile.Arguments>
-                                <InArgument x:TypeArguments="x:String" x:Key="in_strFieldName">
-                                  <Literal x:TypeArguments="x:String">Total Number of Birds</Literal>
-                                </InArgument>
-                                <InArgument x:TypeArguments="umm:Office365SharepointListItem" x:Key="in_spListItem">
-                                  <VisualBasicValue x:TypeArguments="umm:Office365SharepointListItem" ExpressionText="ListItem" />
-                                </InArgument>
-                                <OutArgument x:TypeArguments="x:Int32" x:Key="out_intIndex">
-                                  <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="intIndex" />
-                                </OutArgument>
+                                <InArgument x:TypeArguments="x:String" x:Key="in_strFieldName">Total Number of Birds</InArgument>
+                                <InArgument x:TypeArguments="umm:Office365SharepointListItem" x:Key="in_spListItem">[ListItem]</InArgument>
+                                <OutArgument x:TypeArguments="x:Int32" x:Key="out_intIndex">[intIndex]</OutArgument>
                               </ui:InvokeWorkflowFile.Arguments>
                             </ui:InvokeWorkflowFile>
                             <Assign DisplayName="Update total birds field" sap:VirtualizedContainerService.HintSize="434,115.6" sap2010:WorkflowViewState.IdRef="Assign_23">
@@ -582,7 +579,7 @@
                               <InArgument x:TypeArguments="x:String">[in_dictFormValues("Comments")]</InArgument>
                             </Assign.Value>
                           </Assign>
-                          <If Condition="[{&quot;EXD196&quot;,&quot;EXD644&quot;,&quot;EXD44&quot;}.Contains(in_strFormType)]" DisplayName="EXD196, EXD644 or EXD44?" sap:VirtualizedContainerService.HintSize="570,1431.6" sap2010:WorkflowViewState.IdRef="If_6">
+                          <If Condition="[{&quot;EXD196&quot;,&quot;EXD644&quot;,&quot;EXD44&quot;}.Contains(in_strFormType)]" DisplayName="EXD196, EXD644 or EXD44?" sap:VirtualizedContainerService.HintSize="570,265.6" sap2010:WorkflowViewState.IdRef="If_6">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -590,14 +587,14 @@
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
                             <If.Then>
-                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,282.4" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,24.8" sap2010:WorkflowViewState.IdRef="Sequence_27">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
-                                <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="382,85.2" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                                <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="382,56.8" sap2010:WorkflowViewState.IdRef="CommentOut_2">
                                   <ui:CommentOut.Body>
                                     <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="581.6,1534" sap2010:WorkflowViewState.IdRef="Sequence_33">
                                       <sap:WorkflowViewStateService.ViewState>
@@ -748,16 +745,16 @@
                               </Sequence>
                             </If.Then>
                             <If.Else>
-                              <Sequence sap2010:Annotation.AnnotationText="EXD195 and 197 have PremiseType and Status to be derived from comments" DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,978" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                              <Sequence sap2010:Annotation.AnnotationText="EXD195 and 197 have PremiseType and Status to be derived from comments" DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,69.6" sap2010:WorkflowViewState.IdRef="Sequence_28">
                                 <Sequence.Variables>
                                   <Variable x:TypeArguments="x:String" Name="strPremiseType" />
                                   <Variable x:TypeArguments="x:String" Name="strStatus" />
                                 </Sequence.Variables>
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                                     <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
                                 <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Determine Premise Type and Status.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="434,146" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="Process\Process Subflows\Determine Premise Type and Status.xaml">
@@ -930,7 +927,7 @@
                 </Sequence>
               </TryCatch.Try>
               <TryCatch.Catches>
-                <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="675.6,140.8" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="675.6,106.4" sap2010:WorkflowViewState.IdRef="Catch`1_1">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -941,7 +938,7 @@
                     <ActivityAction.Argument>
                       <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                     </ActivityAction.Argument>
-                    <Sequence DisplayName="Log error and notify user" sap:VirtualizedContainerService.HintSize="416,69.6" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                    <Sequence DisplayName="Log error and notify user" sap:VirtualizedContainerService.HintSize="416,24.8" sap2010:WorkflowViewState.IdRef="Sequence_24">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -983,7 +980,7 @@
                 </InvokeMethod.TargetObject>
               </InvokeMethod>
             </Sequence>
-            <Sequence DisplayName="Upload form to library" sap:VirtualizedContainerService.HintSize="709.6,1598" sap2010:WorkflowViewState.IdRef="Sequence_23">
+            <Sequence DisplayName="Upload form to library" sap:VirtualizedContainerService.HintSize="709.6,1818.4" sap2010:WorkflowViewState.IdRef="Sequence_23">
               <Sequence.Variables>
                 <Variable x:TypeArguments="x:String" Name="strUploadPath" />
                 <Variable x:TypeArguments="mg:DriveItem" Name="diUploadPath" />
@@ -995,14 +992,20 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
               <ui:LogMessage DisplayName="Log Message - uploading transaction item" sap:VirtualizedContainerService.HintSize="490,175.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Uploading current transaction item to Sharepoint&quot;]" />
-              <Assign DisplayName="Construct upload directory" sap:VirtualizedContainerService.HintSize="490,114.4" sap2010:WorkflowViewState.IdRef="Assign_12">
+              <Assign sap2010:Annotation.AnnotationText="Replace slash in disease reference with hyphen, then replace multiple spaces with singular" DisplayName="Construct upload directory" sap:VirtualizedContainerService.HintSize="490,159.2" sap2010:WorkflowViewState.IdRef="Assign_12">
                 <Assign.To>
                   <OutArgument x:TypeArguments="x:String">[strUploadPath]</OutArgument>
                 </Assign.To>
                 <Assign.Value>
-                  <InArgument x:TypeArguments="x:String">[strSharepointURL+"/"+String.Format(strSharepointDirectory,in_dictFormValues("DiseaseRef"),in_dictFormValues("CPH").Replace("/","-"))]</InArgument>
+                  <InArgument x:TypeArguments="x:String">[strSharepointURL+"/"+String.Format(strSharepointDirectory,Regex.Replace(in_dictFormValues("DiseaseRef").Replace("/"," - "),"\s{2,}"," "),in_dictFormValues("CPH").Replace("/","-"))]</InArgument>
                 </Assign.Value>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
               </Assign>
+              <ui:LogMessage DisplayName="Log Message - upload path" sap:VirtualizedContainerService.HintSize="490,175.6" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Upload path: &quot;+strUploadPath]" />
               <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="490,947.2" sap2010:WorkflowViewState.IdRef="TryCatch_2">
                 <TryCatch.Try>
                   <umaf:GetItem ContinueOnError="{x:Null}" DriveMetadata="{x:Null}" DriveName="{x:Null}" ItemFriendlyName="{x:Null}" ItemId="{x:Null}" SiteUrl="{x:Null}" AuthScopesInvalid="False" DisplayName="Get Upload Destination" sap:VirtualizedContainerService.HintSize="334,108.8" sap2010:WorkflowViewState.IdRef="GetItem_1" Item="[diUploadPath]" ItemSelectionMode="ItemUrl" ItemUrl="[strUploadPath]" />
@@ -1011,7 +1014,7 @@
                   <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="456,492.8" sap2010:WorkflowViewState.IdRef="Catch`1_2">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
@@ -1019,7 +1022,7 @@
                       <ActivityAction.Argument>
                         <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                       </ActivityAction.Argument>
-                      <If Condition="[exception.Message.Contains(&quot;The system cannot find the file specified&quot;)]" DisplayName="If path not found" sap:VirtualizedContainerService.HintSize="450,421.6" sap2010:WorkflowViewState.IdRef="If_5">
+                      <If Condition="[exception.Message.Contains(&quot;The system cannot find the file specified&quot;) or exception.Message.Contains(&quot;The sharing link no longer exists&quot;)]" DisplayName="If path not found" sap:VirtualizedContainerService.HintSize="450,421.6" sap2010:WorkflowViewState.IdRef="If_5">
                         <If.Then>
                           <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Sequence_25">
                             <sap:WorkflowViewStateService.ViewState>
