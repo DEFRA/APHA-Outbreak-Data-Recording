@@ -997,7 +997,7 @@
                   <OutArgument x:TypeArguments="x:String">[strUploadPath]</OutArgument>
                 </Assign.To>
                 <Assign.Value>
-                  <InArgument x:TypeArguments="x:String">[strSharepointURL+"/"+String.Format(strSharepointDirectory,Regex.Replace(in_dictFormValues("DiseaseRef").Replace("/"," - "),"\s{2,}"," "),in_dictFormValues("CPH").Replace("/","-"))]</InArgument>
+                  <InArgument x:TypeArguments="x:String">[strSharepointURL+"/"+String.Format(strSharepointDirectory,Regex.Replace(in_dictFormValues("DiseaseRef").Replace("-"," - ").Replace("/"," - "),"\s{2,}"," "),in_dictFormValues("CPH").Replace("/","-"))]</InArgument>
                 </Assign.Value>
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">

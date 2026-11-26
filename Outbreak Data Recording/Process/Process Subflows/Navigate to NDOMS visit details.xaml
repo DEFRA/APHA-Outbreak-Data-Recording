@@ -135,20 +135,20 @@
       <AssemblyReference>System.Data.SqlClient</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Navigate to NDOMS visit details" sap:VirtualizedContainerService.HintSize="1520.8,3090.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Navigate to NDOMS visit details" sap:VirtualizedContainerService.HintSize="1520.8,3080.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message - searching NDOMS" sap:VirtualizedContainerService.HintSize="1520.8,175.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Searching NDOMS for CPH: '&quot;+in_strCPH+&quot;', JRF: '&quot;+in_strJRF+&quot;'&quot;]" />
-    <uix:NApplicationCard sap2010:Annotation.AnnotationText="Chromium API input mode as default because Simulate is largely incompatible.&#xA;Simulate used where possible as it is faster - activities are annotated accordingly." AttachMode="ByInstance" CloseMode="Never" DisplayName="Attach NDOMS" sap:VirtualizedContainerService.HintSize="1520.8,2892" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InUiElement="[DirectCast(g_Config(&quot;NDOMS_browser&quot;),UiElement)]" InteractionMode="DebuggerApi" OpenMode="Never" OutUiElement="[g_Config(&quot;NDOMS_browser&quot;)]" ScopeGuid="7cae1b54-68e8-4def-b0d4-cbb15d6a31f5" Version="V2" WindowResize="Maximize">
+    <uix:NApplicationCard sap2010:Annotation.AnnotationText="Chromium API input mode as default because Simulate is largely incompatible.&#xA;Simulate used where possible as it is faster - activities are annotated accordingly." AttachMode="ByInstance" CloseMode="Never" DisplayName="Attach NDOMS" sap:VirtualizedContainerService.HintSize="1520.8,2881.6" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InUiElement="[DirectCast(g_Config(&quot;NDOMS_browser&quot;),UiElement)]" InteractionMode="DebuggerApi" OpenMode="Never" OutUiElement="[g_Config(&quot;NDOMS_browser&quot;)]" ScopeGuid="7cae1b54-68e8-4def-b0d4-cbb15d6a31f5" Version="V2" WindowResize="Maximize">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Navigate to visit details" sap:VirtualizedContainerService.HintSize="1486.8,2686" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Navigate to visit details" sap:VirtualizedContainerService.HintSize="1486.8,2675.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="sd:DataTable" Name="dtVisits" />
             </Sequence.Variables>
@@ -330,15 +330,15 @@
                 <Throw DisplayName="Throw BRE - no visits found" Exception="[new BusinessRuleException(&quot;No visits found for CPH '&quot;+in_strCPH+&quot;'.&quot;)]" sap:VirtualizedContainerService.HintSize="334,91.2" sap2010:WorkflowViewState.IdRef="Throw_4" />
               </PickBranch>
             </Pick>
-            <If Condition="[dtVisits.Select(&quot;[Job Number]='&quot;+in_strJRF.ToUpper.Trim+&quot;'&quot;).Count&gt;0]" DisplayName="If visit found" sap:VirtualizedContainerService.HintSize="1452.8,590" sap2010:WorkflowViewState.IdRef="If_2">
+            <If Condition="[dtVisits.Select(&quot;[Job Number]='&quot;+in_strJRF.ToUpper.Trim+&quot;'&quot;).Count&gt;0]" DisplayName="If visit found" sap:VirtualizedContainerService.HintSize="1452.8,579.6" sap2010:WorkflowViewState.IdRef="If_2">
               <If.Then>
-                <Sequence DisplayName="Sequence" sap:VirtualizedContainerService.HintSize="376,246.4" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                <Sequence DisplayName="Sequence" sap:VirtualizedContainerService.HintSize="416,241.2" sap2010:WorkflowViewState.IdRef="Sequence_7">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'View'" sap:VirtualizedContainerService.HintSize="334,158" sap2010:WorkflowViewState.IdRef="NClick_11" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="7cae1b54-68e8-4def-b0d4-cbb15d6a31f5" Version="V3">
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'View'" sap:VirtualizedContainerService.HintSize="382,181.2" sap2010:WorkflowViewState.IdRef="NClick_11" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="7cae1b54-68e8-4def-b0d4-cbb15d6a31f5" Version="V3">
                     <uix:NClick.Target>
                       <uix:TargetAnchorable BrowserURL="https://t1ndoms.app.defra.gov.uk/premises/152/visits" DesignTimeRectangle="3616, 1337, 84, 42" DesignTimeScaleFactor="2.5" ElementType="Text" FriendlyName="'View'" FullSelectorArgument="[string.Format(&quot;&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tag='TR' visibleinnertext='*{0}*View' /&gt;&lt;webctrl tag='A' visibleinnertext='View' /&gt;&quot;, in_strJRF)]" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tag='TR' visibleinnertext='*BTD*View' /&gt;&lt;webctrl tag='A' visibleinnertext='View' type='' class='underline-offset-2 text-defra-cyan-950 text-sm font-semibold underline hover:text-defra-cyan-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-defra-cyan-600' aaname='                                             View                                         ' check:text='View' /&gt;" Guid="5a86ba0a-25bb-4870-8ca0-55d1aa2221ba" InformativeScreenshot="d0cd9d95ac7ae76458468bf3691a2922.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Visits for Premises ID*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
                     </uix:NClick.Target>
@@ -346,13 +346,13 @@
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Sequence" sap:VirtualizedContainerService.HintSize="376,179.6" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                <Sequence DisplayName="Sequence" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Sequence_8">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Throw DisplayName="Throw BRE - no visit in NDOMS" Exception="[new BusinessRuleException(&quot;Visit with Job Number '&quot;+in_strJRF+&quot;' not found under CPH record '&quot;+in_strCPH+&quot;'.&quot;)]" sap:VirtualizedContainerService.HintSize="334,91.2" sap2010:WorkflowViewState.IdRef="Throw_3" />
+                  <Throw DisplayName="Throw BRE - no visit in NDOMS" Exception="[new BusinessRuleException(&quot;Visit with Job Number '&quot;+in_strJRF+&quot;' not found under CPH record '&quot;+in_strCPH+&quot;'.&quot;)]" sap:VirtualizedContainerService.HintSize="382,114.4" sap2010:WorkflowViewState.IdRef="Throw_3" />
                 </Sequence>
               </If.Else>
             </If>

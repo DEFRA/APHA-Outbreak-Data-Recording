@@ -130,20 +130,20 @@
       <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Add_New_Form" sap:VirtualizedContainerService.HintSize="655.6,4568.8" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Add_New_Form" sap:VirtualizedContainerService.HintSize="1032.8,3955.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Message - add new form" sap:VirtualizedContainerService.HintSize="593.6,143.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Adding new form to NDOMS&quot;]" />
-    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Navigate Restrictions/Forms" sap:VirtualizedContainerService.HintSize="593.6,4274" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InUiElement="[DirectCast(g_Config(&quot;NDOMS_browser&quot;), UiElement)]" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="01e66a9a-1a40-432c-a22d-cfc82c343552" Version="V2">
+    <ui:LogMessage DisplayName="Log Message - add new form" sap:VirtualizedContainerService.HintSize="565.6,175.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Adding new form to NDOMS&quot;]" />
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Navigate Restrictions/Forms" sap:VirtualizedContainerService.HintSize="565.6,3756.4" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InUiElement="[DirectCast(g_Config(&quot;NDOMS_browser&quot;), UiElement)]" InteractionMode="Simulate" OpenMode="Never" ScopeGuid="01e66a9a-1a40-432c-a22d-cfc82c343552" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="559.6,4136" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="531.6,3595.2" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" Name="strIssueReason" />
             </Sequence.Variables>
@@ -152,17 +152,17 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Restrictions/Forms'" sap:VirtualizedContainerService.HintSize="497.6,158" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="01e66a9a-1a40-432c-a22d-cfc82c343552" Version="V3">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Restrictions/Forms'" sap:VirtualizedContainerService.HintSize="497.6,190" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="01e66a9a-1a40-432c-a22d-cfc82c343552" Version="V3">
               <uix:NClick.Target>
                 <uix:TargetAnchorable BrowserURL="https://t1ndoms.app.defra.gov.uk/premises/152/visits/2019" DesignTimeRectangle="1808, 466, 290, 55" DesignTimeScaleFactor="2.5" ElementType="Text" FriendlyName="'Restrictions/Forms'" FullSelectorArgument="&lt;webctrl aaname='Restrictions/Forms' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Restrictions/Forms' tag='A' type='' class='border-b-2 text-defra-warm-grey-700 inline-flex items-center border-transparent px-1 pt-1 text-xs font-medium hover:border-defra-cyan-700 hover:text-defra-cyan-950' check:innerText='Restrictions/Forms' /&gt;" Guid="899aeaa8-f66b-49d8-88c2-44019e0b6524" InformativeScreenshot="f774461b4019d62b90367f28704bd03f.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Restrictions/Forms for*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
               </uix:NClick.Target>
             </uix:NClick>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Add New Form'" sap:VirtualizedContainerService.HintSize="497.6,158" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="01e66a9a-1a40-432c-a22d-cfc82c343552" Version="V3">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Add New Form'" sap:VirtualizedContainerService.HintSize="497.6,190" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="01e66a9a-1a40-432c-a22d-cfc82c343552" Version="V3">
               <uix:NClick.Target>
                 <uix:TargetAnchorable BrowserURL="https://t1ndoms.app.defra.gov.uk/premises/152/restrictions-forms" DesignTimeRectangle="3402, 931, 364, 90" DesignTimeScaleFactor="2.5" ElementType="Button" FriendlyName="'Add New Form'" FullSelectorArgument="&lt;webctrl visibleInnerText='Add New Form' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='                         Add New Form                         ' tag='BUTTON' type='button' class='bg-defra-lime-green-200 text-defra-lime-green-950 inline-flex items-center gap-x-1.5 rounded-md px-3 py-2 text-sm font-semibold shadow-sm hover:bg-defra-lime-green-600 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-defra-lime-green-600' check:innerText='Add New Form' /&gt;" Guid="c63839ba-1bf8-4751-83d6-bdec684b5f4a" ImageBase64="" InformativeScreenshot="06e2320ed8a7a4671f7311d4cff9c793.png" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Restrictions/Forms for*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" />
               </uix:NClick.Target>
             </uix:NClick>
-            <uix:NSelectItem DisplayName="Select Item 'Disease'" sap:VirtualizedContainerService.HintSize="497.6,158" sap2010:WorkflowViewState.IdRef="NSelectItem_1" Item="[in_strDisease]" ScopeIdentifier="01e66a9a-1a40-432c-a22d-cfc82c343552" Version="V3">
+            <uix:NSelectItem DisplayName="Select Item 'Disease'" sap:VirtualizedContainerService.HintSize="497.6,190" sap2010:WorkflowViewState.IdRef="NSelectItem_1" Item="[in_strDisease]" ScopeIdentifier="01e66a9a-1a40-432c-a22d-cfc82c343552" Version="V3">
               <uix:NSelectItem.Items>
                 <scg:List x:TypeArguments="x:String" Capacity="50">
                   <x:String></x:String>
@@ -397,7 +397,7 @@
                 </uix:TargetAnchorable>
               </uix:NTypeInto.Target>
             </uix:NTypeInto>
-            <uix:NSelectItem DisplayName="Select Item 'Issue Method'" sap:VirtualizedContainerService.HintSize="497.6,158" sap2010:WorkflowViewState.IdRef="NSelectItem_3" Item="By hand" ScopeIdentifier="01e66a9a-1a40-432c-a22d-cfc82c343552" Version="V3">
+            <uix:NSelectItem DisplayName="Select Item 'Issue Method'" sap:VirtualizedContainerService.HintSize="497.6,190" sap2010:WorkflowViewState.IdRef="NSelectItem_3" Item="By hand" ScopeIdentifier="01e66a9a-1a40-432c-a22d-cfc82c343552" Version="V3">
               <uix:NSelectItem.Items>
                 <scg:List x:TypeArguments="x:String" Capacity="4">
                   <x:String></x:String>
@@ -416,7 +416,7 @@
                 </uix:TargetAnchorable>
               </uix:NSelectItem.Target>
             </uix:NSelectItem>
-            <Switch x:TypeArguments="x:String" DisplayName="Switch - Issue Reason from Form Type" Expression="[in_strFormType]" sap:VirtualizedContainerService.HintSize="497.6,366.8" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+            <Switch x:TypeArguments="x:String" DisplayName="Switch - Issue Reason from Form Type" Expression="[in_strFormType]" sap:VirtualizedContainerService.HintSize="497.6,252" sap2010:WorkflowViewState.IdRef="Switch`1_1">
               <Switch.Default>
                 <Throw DisplayName="Throw BRE - form not recognised" Exception="[new BusinessRuleException(&quot;Form type '&quot;+in_strFormType+&quot;' not recognised for interpreting Issue Reason.&quot;)]" sap:VirtualizedContainerService.HintSize="334,91.2" sap2010:WorkflowViewState.IdRef="Throw_1" />
               </Switch.Default>
@@ -461,7 +461,7 @@
                 </Assign.Value>
               </Assign>
             </Switch>
-            <uix:NSelectItem DisplayName="Select Item 'Issue Reason'" sap:VirtualizedContainerService.HintSize="497.6,158" sap2010:WorkflowViewState.IdRef="NSelectItem_4" Item="[strIssueReason]" ScopeIdentifier="01e66a9a-1a40-432c-a22d-cfc82c343552" Version="V3">
+            <uix:NSelectItem DisplayName="Select Item 'Issue Reason'" sap:VirtualizedContainerService.HintSize="497.6,190" sap2010:WorkflowViewState.IdRef="NSelectItem_4" Item="[strIssueReason]" ScopeIdentifier="01e66a9a-1a40-432c-a22d-cfc82c343552" Version="V3">
               <uix:NSelectItem.Items>
                 <scg:List x:TypeArguments="x:String" Capacity="2">
                   <x:String></x:String>
@@ -478,21 +478,21 @@
                 </uix:TargetAnchorable>
               </uix:NSelectItem.Target>
             </uix:NSelectItem>
-            <If Condition="[CBool(g_Config(&quot;PausePoint5&quot;))]" DisplayName="Pause Point 5?" sap:VirtualizedContainerService.HintSize="497.6,1030" sap2010:WorkflowViewState.IdRef="If_1">
+            <If Condition="[CBool(g_Config(&quot;PausePoint5&quot;))]" DisplayName="Pause Point 5?" sap:VirtualizedContainerService.HintSize="497.6,1016.8" sap2010:WorkflowViewState.IdRef="If_1">
               <If.Then>
-                <Sequence sap:VirtualizedContainerService.HintSize="376,846.8" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                <Sequence DisplayName="Sequence" sap:VirtualizedContainerService.HintSize="416,825.6" sap2010:WorkflowViewState.IdRef="Sequence_7">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <InvokeMethod DisplayName="PP5 - Stop timer" sap:VirtualizedContainerService.HintSize="334,136.4" sap2010:WorkflowViewState.IdRef="InvokeMethod_1" MethodName="Stop">
+                  <InvokeMethod DisplayName="PP5 - Stop timer" sap:VirtualizedContainerService.HintSize="382,168.4" sap2010:WorkflowViewState.IdRef="InvokeMethod_1" MethodName="Stop">
                     <InvokeMethod.TargetObject>
                       <InArgument x:TypeArguments="sd:Stopwatch">[g_swProcessingTimer]</InArgument>
                     </InvokeMethod.TargetObject>
                   </InvokeMethod>
-                  <d:Generic_PopUp OUT_ProcessType="{x:Null}" OUT_strButtonSelected="{x:Null}" DisplayName="PP5" sap:VirtualizedContainerService.HintSize="334,405.6" IN_CSS_filepath="[&quot;/file://&quot; + Directory.GetCurrentDirectory + &quot;\Assets\Generic\PausePoint.css&quot;]" IN_ErrorMessage="The stop button was pressed at Pause Point 5" IN_PopupMessage="[&quot;&lt;h1&gt;Review New Form&lt;/h1&gt;&quot;+&#xA;&quot;&lt;p&gt;Please review the information added for the new form.&lt;/p&gt;&quot;+&#xA;&quot;&lt;p&gt;&lt;strong&gt;Disease:&lt;/strong&gt;&amp;ensp;&quot;+in_strDisease+&quot;&lt;br&gt;&quot;+&#xA;&quot;&lt;strong&gt;Issue Date:&lt;/strong&gt;&amp;ensp;&quot;+in_dictFormValues(&quot;VisitDate&quot;)+&quot;&lt;br&gt;&quot;+&#xA;&quot;&lt;strong&gt;Issue Time:&lt;/strong&gt;&amp;ensp;&quot;+in_dictFormValues(&quot;VisitTime&quot;)+&quot;&lt;br&gt;&quot;+&#xA;&quot;&lt;strong&gt;Issued By:&lt;/strong&gt;&amp;ensp;&quot;+in_dictFormValues(&quot;VetName&quot;)+&quot;&lt;br&gt;&quot;+&#xA;&quot;&lt;strong&gt;Form:&lt;/strong&gt;&amp;ensp;&quot;+in_strFormType+&quot;&lt;br&gt;&quot;+&#xA;&quot;&lt;strong&gt;Issue Method:&lt;/strong&gt;&amp;ensp;By hand&lt;br&gt;&quot;+&#xA;&quot;&lt;strong&gt;Issue Reason:&lt;/strong&gt;&amp;ensp;&quot;+strIssueReason+&quot;&lt;br&gt;&quot;+&#xA;&quot;&lt;strong&gt;Comments:&lt;/strong&gt;&amp;ensp;&quot;+in_dictFormValues(&quot;JRF&quot;)]" IN_PopupTitle="Pause Point 5" IN_WidthHeight="[{500,450}]" sap2010:WorkflowViewState.IdRef="Generic_PopUp_1" />
-                  <InvokeMethod DisplayName="PP5 - Start timer" sap:VirtualizedContainerService.HintSize="334,136.4" sap2010:WorkflowViewState.IdRef="InvokeMethod_2" MethodName="Start">
+                  <d:Generic_PopUp OUT_ProcessType="{x:Null}" OUT_strButtonSelected="{x:Null}" DisplayName="PP5" sap:VirtualizedContainerService.HintSize="382,437.6" IN_CSS_filepath="[&quot;/file://&quot; + Directory.GetCurrentDirectory + &quot;\Assets\Generic\PausePoint.css&quot;]" IN_ErrorMessage="The stop button was pressed at Pause Point 5" IN_PopupMessage="[&quot;&lt;h1&gt;Review New Form&lt;/h1&gt;&quot;+&#xA;&quot;&lt;p&gt;Please review the information added for the new form.&lt;/p&gt;&quot;+&#xA;&quot;&lt;p&gt;&lt;strong&gt;Disease:&lt;/strong&gt;&amp;ensp;&quot;+in_strDisease+&quot;&lt;br&gt;&quot;+&#xA;&quot;&lt;strong&gt;Issue Date:&lt;/strong&gt;&amp;ensp;&quot;+in_dictFormValues(&quot;VisitDate&quot;)+&quot;&lt;br&gt;&quot;+&#xA;&quot;&lt;strong&gt;Issue Time:&lt;/strong&gt;&amp;ensp;&quot;+in_dictFormValues(&quot;VisitTime&quot;)+&quot;&lt;br&gt;&quot;+&#xA;&quot;&lt;strong&gt;Issued By:&lt;/strong&gt;&amp;ensp;&quot;+in_dictFormValues(&quot;VetName&quot;)+&quot;&lt;br&gt;&quot;+&#xA;&quot;&lt;strong&gt;Form:&lt;/strong&gt;&amp;ensp;&quot;+in_strFormType+&quot;&lt;br&gt;&quot;+&#xA;&quot;&lt;strong&gt;Issue Method:&lt;/strong&gt;&amp;ensp;By hand&lt;br&gt;&quot;+&#xA;&quot;&lt;strong&gt;Issue Reason:&lt;/strong&gt;&amp;ensp;&quot;+strIssueReason+&quot;&lt;br&gt;&quot;+&#xA;&quot;&lt;strong&gt;Comments:&lt;/strong&gt;&amp;ensp;&quot;+in_dictFormValues(&quot;JRF&quot;)]" IN_PopupTitle="Pause Point 5" IN_WidthHeight="[{500,450}]" sap2010:WorkflowViewState.IdRef="Generic_PopUp_1" />
+                  <InvokeMethod DisplayName="PP5 - Start timer" sap:VirtualizedContainerService.HintSize="382,159.6" sap2010:WorkflowViewState.IdRef="InvokeMethod_2" MethodName="Start">
                     <InvokeMethod.TargetObject>
                       <InArgument x:TypeArguments="sd:Stopwatch">[g_swProcessingTimer]</InArgument>
                     </InvokeMethod.TargetObject>
@@ -500,7 +500,7 @@
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_8" />
+                <Sequence DisplayName="Sequence" sap2010:WorkflowViewState.IdRef="Sequence_8" />
               </If.Else>
             </If>
             <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Add New Form'" sap:VirtualizedContainerService.HintSize="497.6,158" sap2010:WorkflowViewState.IdRef="NClick_3" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="01e66a9a-1a40-432c-a22d-cfc82c343552" Version="V3">
