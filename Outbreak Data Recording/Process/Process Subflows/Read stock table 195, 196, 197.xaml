@@ -123,7 +123,7 @@
       <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Read stock table 195, 196, 197" sap:VirtualizedContainerService.HintSize="1451.6000000000001,2945.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Read stock table 195, 196, 197" sap:VirtualizedContainerService.HintSize="1451.6000000000001,3175.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="strStockTable" />
       <Variable x:TypeArguments="s:String[]" Name="arrRows" />
@@ -135,7 +135,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Assign DisplayName="Scrape stock table" sap:VirtualizedContainerService.HintSize="655.6,113.6" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <Assign DisplayName="Scrape stock table" sap:VirtualizedContainerService.HintSize="655.6,114.4" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[strStockTable]</OutArgument>
       </Assign.To>
@@ -156,7 +156,23 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </Assign>
-    <Assign DisplayName="Split on line breaks" sap:VirtualizedContainerService.HintSize="655.6,113.6" sap2010:WorkflowViewState.IdRef="Assign_2">
+    <Assign DisplayName="Replace 195/197 footer in case of page break" sap:VirtualizedContainerService.HintSize="655.6,114.4" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strStockTable]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Regex.Replace(strStockTable,"(?s)EXD.*?Published\: [0-9]{2}\/[0-9]{2}\/[0-9]{4}","")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Replace 196 footer in case of page break" sap:VirtualizedContainerService.HintSize="655.6,114.4" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[strStockTable]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Regex.Replace(strStockTable,"(?s)EXD.*?OFFICIAL-SENSITIVE","")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Split on line breaks" sap:VirtualizedContainerService.HintSize="655.6,114.4" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="s:String[]">[arrRows]</OutArgument>
       </Assign.To>
@@ -192,7 +208,7 @@
               <Switch.Default>
                 <ui:LogMessage DisplayName="Log Message - ignore non-standard row" sap:VirtualizedContainerService.HintSize="334,143.6" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Warn" Message="[&quot;Ignoring stock row with value: &quot;+line]" />
               </Switch.Default>
-              <Sequence x:Key="3" DisplayName="Assume new row" sap:VirtualizedContainerService.HintSize="416,448.8" sap2010:WorkflowViewState.IdRef="Sequence_11">
+              <Sequence x:Key="3" DisplayName="Assume new row" sap:VirtualizedContainerService.HintSize="416,340" sap2010:WorkflowViewState.IdRef="Sequence_11">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -201,7 +217,7 @@
                 <ui:LogMessage DisplayName="LogMessage - assume new row" sap:VirtualizedContainerService.HintSize="382,175.6" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Trace" Message="[&quot;Assuming new stock row&quot;]" />
                 <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{arrCols(0).Trim,arrCols(1).Trim,arrCols(2).Trim}]" DataTable="[out_dtStockTable]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="382,213.2" sap2010:WorkflowViewState.IdRef="AddDataRow_3" />
               </Sequence>
-              <If x:Key="2" sap2010:Annotation.AnnotationText="If the first row only splits into 2 columns, this implies there is missing data and we populate with a guess allowing the user to correct it at PP1.&#xD;&#xA;&#xD;&#xA;If any other row only splits into 2 columns, we assume this is a continuation of the previous row where the species or type has carried over to the next line, so we concatenate to the previous row's values." Condition="[intCount&lt;&gt;0]" DisplayName="If not first row" sap:VirtualizedContainerService.HintSize="547.6,961.6" sap2010:WorkflowViewState.IdRef="If_5">
+              <If x:Key="2" sap2010:Annotation.AnnotationText="If the first row only splits into 2 columns, this implies there is missing data and we populate with a guess allowing the user to correct it at PP1.&#xA;&#xA;If any other row only splits into 2 columns, we assume this is a continuation of the previous row where the species or type has carried over to the next line, so we concatenate to the previous row's values." Condition="[intCount&lt;&gt;0]" DisplayName="If not first row" sap:VirtualizedContainerService.HintSize="547.6,961.6" sap2010:WorkflowViewState.IdRef="If_5">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>

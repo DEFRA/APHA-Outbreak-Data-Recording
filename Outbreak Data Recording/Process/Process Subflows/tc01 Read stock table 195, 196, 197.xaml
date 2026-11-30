@@ -88,7 +88,7 @@
       <AssemblyReference>WindowsBase</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="tc01_Read_stock_table_195__196__197" sap:VirtualizedContainerService.HintSize="1032.8,687.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="tc01_Read_stock_table_195__196__197" sap:VirtualizedContainerService.HintSize="1451.6000000000001,687.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="strDocText" />
     </Sequence.Variables>
@@ -103,7 +103,7 @@
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <ui:ReadPDFText DisplayName="Read PDF Text" FileName="C:\Users\rm000121\OneDrive - Defra\UiPath\APHA-Outbreak-Data-Recording\Test data\2026\line break test.pdf" sap:VirtualizedContainerService.HintSize="416,106.4" sap2010:WorkflowViewState.IdRef="ReadPDFText_1" PreserveFormatting="True" Range="All" Text="[strDocText]" />
+      <ui:ReadPDFText DisplayName="Read PDF Text" FileName="C:\Users\rm000121\OneDrive - Defra\UiPath\Sandbox and testing (non-Git)\Test Data All WPs\WP120 Outbreak Data Recording\28-437-0084 AIV99859 EXD195 Mr &amp; Mrs Sharpen DEBRIEFED.pdf" sap:VirtualizedContainerService.HintSize="416,106.4" sap2010:WorkflowViewState.IdRef="ReadPDFText_1" PreserveFormatting="True" Range="All" Text="[strDocText]" />
     </Sequence>
     <Sequence DisplayName="... When" sap:VirtualizedContainerService.HintSize="450,352.4" sap2010:WorkflowViewState.IdRef="Sequence_3">
       <Sequence.Variables>
