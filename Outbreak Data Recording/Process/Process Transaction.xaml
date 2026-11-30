@@ -315,7 +315,7 @@
               <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtStockTable">[dtStockForm]</OutArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
-          <Sequence DisplayName="TryParse date and time - EXD195" sap:VirtualizedContainerService.HintSize="513.6,431.6" sap2010:WorkflowViewState.IdRef="Sequence_18">
+          <Sequence DisplayName="TryParse date and time - EXD195" sap:VirtualizedContainerService.HintSize="513.6,455.2" sap2010:WorkflowViewState.IdRef="Sequence_18">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -330,7 +330,7 @@
               <InArgument x:TypeArguments="sg:DateTimeStyles">[System.Globalization.DateTimeStyles.None]</InArgument>
               <OutArgument x:TypeArguments="s:DateTime">[datetimeVisit]</OutArgument>
             </InvokeMethod>
-            <ui:MultipleAssign sap2010:Annotation.AnnotationText="Depends on how successful parsing was." DisplayName="Re-assign visit date and time - 195" sap:VirtualizedContainerService.HintSize="479.6,179.6" sap2010:WorkflowViewState.IdRef="MultipleAssign_10">
+            <ui:MultipleAssign sap2010:Annotation.AnnotationText="Depends on how successful parsing was." DisplayName="Re-assign visit date and time - 195" sap:VirtualizedContainerService.HintSize="479.6,203.2" sap2010:WorkflowViewState.IdRef="MultipleAssign_10">
               <ui:MultipleAssign.AssignOperations>
                 <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
                   <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_39">
@@ -368,7 +368,7 @@
                 <av:PointCollection x:Key="ConnectorLocation">325,941.6999999999999 325,968.5</av:PointCollection>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Sequence sap2010:Annotation.AnnotationText="We keep the name &quot;Pause Point&quot; for ease and consistency, but this one is not on-off asset toggleable like the others. We always need the user to check if any scraped form data needs correcting." DisplayName="Pause Point 1" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_8">
+            <Sequence sap2010:Annotation.AnnotationText="We keep the name &quot;Pause Point&quot; for ease and consistency, but this one is not on-off asset toggleable like the others. We always need the user to check if any scraped form data needs correcting." DisplayName="Pause Point 1" sap:VirtualizedContainerService.HintSize="604,3815.2" sap2010:WorkflowViewState.IdRef="Sequence_8">
               <Sequence.Variables>
                 <Variable x:TypeArguments="sd:DataTable" Name="dtFormValues" />
               </Sequence.Variables>
@@ -401,13 +401,13 @@
                   <InArgument x:TypeArguments="sd1:Stopwatch">[g_swProcessingTimer]</InArgument>
                 </InvokeMethod.TargetObject>
               </InvokeMethod>
-              <uix:NApplicationCard sap2010:Annotation.AnnotationText="Use google as dummy URL to prevent extra homepage tab opening." AttachMode="ByInstance" CloseMode="Always" DisplayName="Open PDF in browser" sap:VirtualizedContainerService.HintSize="570,1944" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Always" ScopeGuid="01f77a08-b66b-48b6-8ae0-099f43b8c257" Version="V2">
+              <uix:NApplicationCard sap2010:Annotation.AnnotationText="Use google as dummy URL to prevent extra homepage tab opening." AttachMode="ByInstance" CloseMode="Always" DisplayName="Open PDF in browser" sap:VirtualizedContainerService.HintSize="570,2048.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Always" ScopeGuid="01f77a08-b66b-48b6-8ae0-099f43b8c257" Version="V2">
                 <uix:NApplicationCard.Body>
                   <ActivityAction x:TypeArguments="x:Object">
                     <ActivityAction.Argument>
                       <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
                     </ActivityAction.Argument>
-                    <Sequence DisplayName="Display pause points for data correction" sap:VirtualizedContainerService.HintSize="536,1662.8" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                    <Sequence DisplayName="Display pause points for data correction" sap:VirtualizedContainerService.HintSize="536,1767.6" sap2010:WorkflowViewState.IdRef="Sequence_25">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -420,7 +420,7 @@
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
                       </uix:NGoToUrl>
-                      <d:Editable_DataTable out_TableHTML="{x:Null}" DisplayName="PP1 - form values" sap:VirtualizedContainerService.HintSize="502,542.4" sap2010:WorkflowViewState.IdRef="Editable_DataTable_2" in_Body="[&quot;&lt;h1&gt;Form data correction&lt;/h1&gt;&quot;+&#xA;&quot;&lt;p&gt;Please review the data scraped from the pdf form and correct any values where necessary.&lt;br&gt;&quot;+&#xA;&quot;&lt;li&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please ensure the CPH is in &lt;strong&gt;nn/nnn/nnnn&lt;/strong&gt; format&lt;/ul&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please ensure that the Disease Reference is formatted to match its corresponding Sharepoint folder (e.g. AIV2025 - 01)&lt;/ul&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please pay special attention to the VisitDate and VisitTime fields, correcting them to &lt;strong&gt;dd/MM/yyyy&lt;/strong&gt; and &lt;strong&gt;HH:mm&lt;/strong&gt;, respectively&lt;/ul&gt;&quot;+&#xA;&quot;&lt;/li&gt;&quot;+&#xA;&quot;Visit date and time as retrieved from pdf: &amp;ensp;&quot;+dictFormValues(&quot;VisitDateTime&quot;)+&quot;&lt;br&gt;&quot;+&#xA;&quot;The PDF has also been opened in a browser window for your reference.&lt;/p&gt;&quot;+&#xA;&quot;&lt;p&gt;Please note that data corrected here &lt;strong&gt;will not&lt;/strong&gt; be re-validated. Please ensure that formatting etc is correct before continuing.&quot;]" in_CSS_Path="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\Editable Standard Template.css&quot;]" in_FormHTMLPath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormRender.html&quot;]" in_FullReadOnly="False" in_ShowForm="True" in_TemplatePath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormCreatorTemplate.html&quot;]" in_WidthHeight="[{1000,700}]" io_Table="[dtFormValues]">
+                      <d:Editable_DataTable out_TableHTML="{x:Null}" DisplayName="PP1 - form values" sap:VirtualizedContainerService.HintSize="502,594.8" sap2010:WorkflowViewState.IdRef="Editable_DataTable_2" in_Body="[&quot;&lt;h1&gt;Form data correction&lt;/h1&gt;&quot;+&#xA;&quot;&lt;p&gt;Please review the data scraped from the pdf form and correct any values where necessary.&lt;br&gt;&quot;+&#xA;&quot;&lt;li&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please ensure the CPH is in &lt;strong&gt;nn/nnn/nnnn&lt;/strong&gt; format&lt;/ul&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please ensure that the Disease Reference is formatted to match its corresponding Sharepoint folder (e.g. AIV2025 - 01)&lt;/ul&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please pay special attention to the VisitDate and VisitTime fields, correcting them to &lt;strong&gt;dd/MM/yyyy&lt;/strong&gt; and &lt;strong&gt;HH:mm&lt;/strong&gt;, respectively&lt;/ul&gt;&quot;+&#xA;&quot;&lt;/li&gt;&quot;+&#xA;&quot;Visit date and time as retrieved from pdf: &amp;ensp;&quot;+dictFormValues(&quot;VisitDateTime&quot;)+&quot;&lt;br&gt;&quot;+&#xA;&quot;The PDF has also been opened in a browser window for your reference.&lt;/p&gt;&quot;+&#xA;&quot;&lt;p&gt;Please note that data corrected here &lt;strong&gt;will not&lt;/strong&gt; be re-validated. Please ensure that formatting etc is correct before continuing.&quot;]" in_CSS_Path="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\Editable Standard Template.css&quot;]" in_FormHTMLPath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormRender.html&quot;]" in_FullReadOnly="False" in_ShowForm="True" in_TemplatePath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormCreatorTemplate.html&quot;]" in_WidthHeight="[{1000,700}]" in_booDeleteFormHTML="True" io_Table="[dtFormValues]">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -452,7 +452,7 @@
                           </ActivityAction>
                         </ui:ForEachRow.Body>
                       </ui:ForEachRow>
-                      <d:Editable_DataTable in_FullReadOnly="{x:Null}" out_TableHTML="{x:Null}" DisplayName="PP1 - stock table" sap:VirtualizedContainerService.HintSize="502,535.2" sap2010:WorkflowViewState.IdRef="Editable_DataTable_1" in_Body="[&quot;&lt;h1&gt;Stock table corrections&lt;/h1&gt;&quot;+&#xA;&quot;&lt;p&gt;Please review the Stock data scraped from the pdf form and correct any values where necessary.&lt;br&gt;&quot;+&#xA;&quot;Please note that there should only be &lt;strong&gt;1 species per row&lt;/strong&gt;. For example, if there are two or more rows for 'Chicken', please consolidate these by summing up their totals.&lt;/p&gt;&quot;]" in_CSS_Path="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\Editable Standard Template.css&quot;]" in_FormHTMLPath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormRender.html&quot;]" in_ShowForm="True" in_TemplatePath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormCreatorTemplate.html&quot;]" in_WidthHeight="[{1000,700}]" io_Table="[dtStockForm]" />
+                      <d:Editable_DataTable in_FullReadOnly="{x:Null}" out_TableHTML="{x:Null}" DisplayName="PP1 - stock table" sap:VirtualizedContainerService.HintSize="502,587.6" sap2010:WorkflowViewState.IdRef="Editable_DataTable_1" in_Body="[&quot;&lt;h1&gt;Stock table corrections&lt;/h1&gt;&quot;+&#xA;&quot;&lt;p&gt;Please review the Stock data scraped from the pdf form and correct any values where necessary.&lt;br&gt;&quot;+&#xA;&quot;Please note that there should only be &lt;strong&gt;1 species per row&lt;/strong&gt;. For example, if there are two or more rows for 'Chicken', please consolidate these by summing up their totals.&lt;/p&gt;&quot;]" in_CSS_Path="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\Editable Standard Template.css&quot;]" in_FormHTMLPath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormRender.html&quot;]" in_ShowForm="True" in_TemplatePath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormCreatorTemplate.html&quot;]" in_WidthHeight="[{1000,700}]" in_booDeleteFormHTML="True" io_Table="[dtStockForm]" />
                     </Sequence>
                   </ActivityAction>
                 </uix:NApplicationCard.Body>
@@ -789,7 +789,7 @@
                                                         <av:PointCollection x:Key="ConnectorLocation">260,2005 260,2035 325,2035 325,2058.6</av:PointCollection>
                                                       </scg:Dictionary>
                                                     </sap:WorkflowViewStateService.ViewState>
-                                                    <Sequence DisplayName="Susceptible stock" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_64">
+                                                    <Sequence DisplayName="Susceptible stock" sap:VirtualizedContainerService.HintSize="536,1378.4" sap2010:WorkflowViewState.IdRef="Sequence_64">
                                                       <sap:WorkflowViewStateService.ViewState>
                                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
