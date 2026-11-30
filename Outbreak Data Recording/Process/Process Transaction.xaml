@@ -151,6 +151,14 @@
       <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
       <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
       <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>Microsoft.PowerShell.Commands.Diagnostics</AssemblyReference>
+      <AssemblyReference>System.Diagnostics.FileVersionInfo</AssemblyReference>
+      <AssemblyReference>System.Diagnostics.Process</AssemblyReference>
+      <AssemblyReference>System.Diagnostics.DiagnosticSource</AssemblyReference>
+      <AssemblyReference>System.Diagnostics.TraceSource</AssemblyReference>
+      <AssemblyReference>System.Diagnostics.EventLog</AssemblyReference>
+      <AssemblyReference>System.Diagnostics.PerformanceCounter</AssemblyReference>
+      <AssemblyReference>System.Diagnostics.TextWriterTraceListener</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <sap:WorkflowViewStateService.ViewState>
@@ -234,7 +242,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:MultipleAssign DisplayName="Scrape EXD195 values and store to dictionary" sap:VirtualizedContainerService.HintSize="513.6,305.6" sap2010:WorkflowViewState.IdRef="MultipleAssign_5">
+          <ui:MultipleAssign DisplayName="Scrape EXD195 values and store to dictionary" sap:VirtualizedContainerService.HintSize="513.6,336.8" sap2010:WorkflowViewState.IdRef="MultipleAssign_5">
             <ui:MultipleAssign.AssignOperations>
               <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_14">
@@ -242,7 +250,7 @@
                     <OutArgument x:TypeArguments="x:String">[dictFormValues("CPH")]</OutArgument>
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="x:String">[Regex.Match(strDocText,"(?s)(?&lt;=CPH No\.).*?(?=This form may be completed)").Value.Trim]</InArgument>
+                    <InArgument x:TypeArguments="x:String">[Regex.Match(strDocText,"(?s)(?&lt;=CPH No\.).*?(?=Surveillance)").Value.Trim]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_15">
@@ -274,7 +282,7 @@
                     <OutArgument x:TypeArguments="x:String">[dictFormValues("Comments")]</OutArgument>
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="x:String">[Regex.Match(strDocText,"(?s)(?&lt;=Surveillance Team comments\:).*?(?=Form reviewed by OS[V|T])").Value.Trim]</InArgument>
+                    <InArgument x:TypeArguments="x:String">[Regex.Match(strDocText,"(?s)(?&lt;=Surveillance Team comments\:).*?(?=Form reviewed)").Value.Trim]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_52">
@@ -285,6 +293,14 @@
                     <InArgument x:TypeArguments="x:String">[Regex.Match(strDocText,"(?s)(?&lt;=triggering).*?(?=zone)").Value.Trim]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_58">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="x:String">[dictFormValues("Comments")]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="x:String">[Regex.Replace(dictFormValues("Comments"),"\s{2,}"," ")]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
               </scg:List>
             </ui:MultipleAssign.AssignOperations>
             <sap:WorkflowViewStateService.ViewState>
@@ -293,13 +309,13 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:MultipleAssign>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Read stock table 195, 196, 197 - Invoke Workflow File (Read stock table 195, 196, 197.xaml)" sap:VirtualizedContainerService.HintSize="513.6,146" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Process\Process Subflows\Read stock table 195, 196, 197.xaml">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Read stock table 195, 196, 197.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="513.6,146" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Process\Process Subflows\Read stock table 195, 196, 197.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <InArgument x:TypeArguments="x:String" x:Key="in_strDocText">[strDocText]</InArgument>
               <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtStockTable">[dtStockForm]</OutArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
-          <Sequence DisplayName="TryParse date and time - EXD195" sap:VirtualizedContainerService.HintSize="513.6,431.6" sap2010:WorkflowViewState.IdRef="Sequence_18">
+          <Sequence DisplayName="TryParse date and time - EXD195" sap:VirtualizedContainerService.HintSize="513.6,455.2" sap2010:WorkflowViewState.IdRef="Sequence_18">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -314,7 +330,7 @@
               <InArgument x:TypeArguments="sg:DateTimeStyles">[System.Globalization.DateTimeStyles.None]</InArgument>
               <OutArgument x:TypeArguments="s:DateTime">[datetimeVisit]</OutArgument>
             </InvokeMethod>
-            <ui:MultipleAssign sap2010:Annotation.AnnotationText="Depends on how successful parsing was." DisplayName="Re-assign visit date and time - 195" sap:VirtualizedContainerService.HintSize="479.6,179.6" sap2010:WorkflowViewState.IdRef="MultipleAssign_10">
+            <ui:MultipleAssign sap2010:Annotation.AnnotationText="Depends on how successful parsing was." DisplayName="Re-assign visit date and time - 195" sap:VirtualizedContainerService.HintSize="479.6,203.2" sap2010:WorkflowViewState.IdRef="MultipleAssign_10">
               <ui:MultipleAssign.AssignOperations>
                 <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
                   <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_39">
@@ -352,7 +368,7 @@
                 <av:PointCollection x:Key="ConnectorLocation">325,941.6999999999999 325,968.5</av:PointCollection>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Sequence sap2010:Annotation.AnnotationText="We keep the name &quot;Pause Point&quot; for ease and consistency, but this one is not on-off asset toggleable like the others. We always need the user to check if any scraped form data needs correcting." DisplayName="Pause Point 1" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_8">
+            <Sequence sap2010:Annotation.AnnotationText="We keep the name &quot;Pause Point&quot; for ease and consistency, but this one is not on-off asset toggleable like the others. We always need the user to check if any scraped form data needs correcting." DisplayName="Pause Point 1" sap:VirtualizedContainerService.HintSize="604,3815.2" sap2010:WorkflowViewState.IdRef="Sequence_8">
               <Sequence.Variables>
                 <Variable x:TypeArguments="sd:DataTable" Name="dtFormValues" />
               </Sequence.Variables>
@@ -385,13 +401,13 @@
                   <InArgument x:TypeArguments="sd1:Stopwatch">[g_swProcessingTimer]</InArgument>
                 </InvokeMethod.TargetObject>
               </InvokeMethod>
-              <uix:NApplicationCard sap2010:Annotation.AnnotationText="Use google as dummy URL to prevent extra homepage tab opening." AttachMode="ByInstance" CloseMode="Always" DisplayName="Open PDF in browser" sap:VirtualizedContainerService.HintSize="570,1944" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Always" ScopeGuid="01f77a08-b66b-48b6-8ae0-099f43b8c257" Version="V2">
+              <uix:NApplicationCard sap2010:Annotation.AnnotationText="Use google as dummy URL to prevent extra homepage tab opening." AttachMode="ByInstance" CloseMode="Always" DisplayName="Open PDF in browser" sap:VirtualizedContainerService.HintSize="570,2048.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Always" ScopeGuid="01f77a08-b66b-48b6-8ae0-099f43b8c257" Version="V2">
                 <uix:NApplicationCard.Body>
                   <ActivityAction x:TypeArguments="x:Object">
                     <ActivityAction.Argument>
                       <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
                     </ActivityAction.Argument>
-                    <Sequence DisplayName="Display pause points for data correction" sap:VirtualizedContainerService.HintSize="536,1662.8" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                    <Sequence DisplayName="Display pause points for data correction" sap:VirtualizedContainerService.HintSize="536,1767.6" sap2010:WorkflowViewState.IdRef="Sequence_25">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -404,7 +420,7 @@
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
                       </uix:NGoToUrl>
-                      <d:Editable_DataTable out_TableHTML="{x:Null}" DisplayName="PP1 - form values" sap:VirtualizedContainerService.HintSize="502,542.4" sap2010:WorkflowViewState.IdRef="Editable_DataTable_2" in_Body="[&quot;&lt;h1&gt;Form data correction&lt;/h1&gt;&quot;+&#xA;&quot;&lt;p&gt;Please review the data scraped from the pdf form and correct any values where necessary.&lt;br&gt;&quot;+&#xA;&quot;&lt;li&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please ensure the CPH is in &lt;strong&gt;nn/nnn/nnnn&lt;/strong&gt; format&lt;/ul&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please ensure that the Disease Reference is formatted to match its corresponding Sharepoint folder (e.g. AIV2025 - 01)&lt;/ul&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please pay special attention to the VisitDate and VisitTime fields, correcting them to &lt;strong&gt;dd/MM/yyyy&lt;/strong&gt; and &lt;strong&gt;HH:mm&lt;/strong&gt;, respectively&lt;/ul&gt;&quot;+&#xA;&quot;&lt;/li&gt;&quot;+&#xA;&quot;Visit date and time as retrieved from pdf: &amp;ensp;&quot;+dictFormValues(&quot;VisitDateTime&quot;)+&quot;&lt;br&gt;&quot;+&#xA;&quot;The PDF has also been opened in a browser window for your reference.&lt;/p&gt;&quot;+&#xA;&quot;&lt;p&gt;Please note that data corrected here &lt;strong&gt;will not&lt;/strong&gt; be re-validated. Please ensure that formatting etc is correct before continuing.&quot;]" in_CSS_Path="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\Editable Standard Template.css&quot;]" in_FormHTMLPath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormRender.html&quot;]" in_FullReadOnly="False" in_ShowForm="True" in_TemplatePath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormCreatorTemplate.html&quot;]" in_WidthHeight="[{1000,700}]" io_Table="[dtFormValues]">
+                      <d:Editable_DataTable out_TableHTML="{x:Null}" DisplayName="PP1 - form values" sap:VirtualizedContainerService.HintSize="502,594.8" sap2010:WorkflowViewState.IdRef="Editable_DataTable_2" in_Body="[&quot;&lt;h1&gt;Form data correction&lt;/h1&gt;&quot;+&#xA;&quot;&lt;p&gt;Please review the data scraped from the pdf form and correct any values where necessary.&lt;br&gt;&quot;+&#xA;&quot;&lt;li&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please ensure the CPH is in &lt;strong&gt;nn/nnn/nnnn&lt;/strong&gt; format&lt;/ul&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please ensure that the Disease Reference is formatted to match its corresponding Sharepoint folder (e.g. AIV2025 - 01)&lt;/ul&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please pay special attention to the VisitDate and VisitTime fields, correcting them to &lt;strong&gt;dd/MM/yyyy&lt;/strong&gt; and &lt;strong&gt;HH:mm&lt;/strong&gt;, respectively&lt;/ul&gt;&quot;+&#xA;&quot;&lt;/li&gt;&quot;+&#xA;&quot;Visit date and time as retrieved from pdf: &amp;ensp;&quot;+dictFormValues(&quot;VisitDateTime&quot;)+&quot;&lt;br&gt;&quot;+&#xA;&quot;The PDF has also been opened in a browser window for your reference.&lt;/p&gt;&quot;+&#xA;&quot;&lt;p&gt;Please note that data corrected here &lt;strong&gt;will not&lt;/strong&gt; be re-validated. Please ensure that formatting etc is correct before continuing.&quot;]" in_CSS_Path="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\Editable Standard Template.css&quot;]" in_FormHTMLPath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormRender.html&quot;]" in_FullReadOnly="False" in_ShowForm="True" in_TemplatePath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormCreatorTemplate.html&quot;]" in_WidthHeight="[{1000,700}]" in_booDeleteFormHTML="True" io_Table="[dtFormValues]">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -436,7 +452,7 @@
                           </ActivityAction>
                         </ui:ForEachRow.Body>
                       </ui:ForEachRow>
-                      <d:Editable_DataTable in_FullReadOnly="{x:Null}" out_TableHTML="{x:Null}" DisplayName="PP1 - stock table" sap:VirtualizedContainerService.HintSize="502,535.2" sap2010:WorkflowViewState.IdRef="Editable_DataTable_1" in_Body="[&quot;&lt;h1&gt;Stock table corrections&lt;/h1&gt;&quot;+&#xA;&quot;&lt;p&gt;Please review the Stock data scraped from the pdf form and correct any values where necessary.&lt;br&gt;&quot;+&#xA;&quot;Please note that there should only be &lt;strong&gt;1 species per row&lt;/strong&gt;. For example, if there are two or more rows for 'Chicken', please consolidate these by summing up their totals.&lt;/p&gt;&quot;]" in_CSS_Path="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\Editable Standard Template.css&quot;]" in_FormHTMLPath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormRender.html&quot;]" in_ShowForm="True" in_TemplatePath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormCreatorTemplate.html&quot;]" in_WidthHeight="[{1000,700}]" io_Table="[dtStockForm]" />
+                      <d:Editable_DataTable in_FullReadOnly="{x:Null}" out_TableHTML="{x:Null}" DisplayName="PP1 - stock table" sap:VirtualizedContainerService.HintSize="502,587.6" sap2010:WorkflowViewState.IdRef="Editable_DataTable_1" in_Body="[&quot;&lt;h1&gt;Stock table corrections&lt;/h1&gt;&quot;+&#xA;&quot;&lt;p&gt;Please review the Stock data scraped from the pdf form and correct any values where necessary.&lt;br&gt;&quot;+&#xA;&quot;Please note that there should only be &lt;strong&gt;1 species per row&lt;/strong&gt;. For example, if there are two or more rows for 'Chicken', please consolidate these by summing up their totals.&lt;/p&gt;&quot;]" in_CSS_Path="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\Editable Standard Template.css&quot;]" in_FormHTMLPath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormRender.html&quot;]" in_ShowForm="True" in_TemplatePath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormCreatorTemplate.html&quot;]" in_WidthHeight="[{1000,700}]" in_booDeleteFormHTML="True" io_Table="[dtStockForm]" />
                     </Sequence>
                   </ActivityAction>
                 </uix:NApplicationCard.Body>
@@ -823,18 +839,10 @@
                                                               </Assign>
                                                               <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Check Species" sap:VirtualizedContainerService.HintSize="434,146" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_15" UnSafe="False" WorkflowFileName="Process\Process Subflows\Check Species.xaml">
                                                                 <ui:InvokeWorkflowFile.Arguments>
-                                                                  <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtSpecies">
-                                                                    <VisualBasicValue x:TypeArguments="sd:DataTable" ExpressionText="in_dtSpecies" />
-                                                                  </InArgument>
-                                                                  <InOutArgument x:TypeArguments="x:String" x:Key="io_strSpecies">
-                                                                    <VisualBasicReference x:TypeArguments="x:String" ExpressionText="strSpecies" />
-                                                                  </InOutArgument>
-                                                                  <OutArgument x:TypeArguments="x:String" x:Key="out_strSPOLSpecies">
-                                                                    <VisualBasicReference x:TypeArguments="x:String" ExpressionText="strSPOLSpecies" />
-                                                                  </OutArgument>
-                                                                  <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolIsBird">
-                                                                    <VisualBasicReference x:TypeArguments="x:Boolean" ExpressionText="boolIsBird" />
-                                                                  </OutArgument>
+                                                                  <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtSpecies">[in_dtSpecies]</InArgument>
+                                                                  <InOutArgument x:TypeArguments="x:String" x:Key="io_strSpecies">[strSpecies]</InOutArgument>
+                                                                  <OutArgument x:TypeArguments="x:String" x:Key="out_strSPOLSpecies">[strSPOLSpecies]</OutArgument>
+                                                                  <OutArgument x:TypeArguments="x:Boolean" x:Key="out_boolIsBird">[boolIsBird]</OutArgument>
                                                                 </ui:InvokeWorkflowFile.Arguments>
                                                               </ui:InvokeWorkflowFile>
                                                               <Assign DisplayName="Update species after checking" sap:VirtualizedContainerService.HintSize="434,114.4" sap2010:WorkflowViewState.IdRef="Assign_17">
@@ -983,7 +991,7 @@
                                                                     <av:PointCollection x:Key="ConnectorLocation">265,2328.2 265,2358.2 325,2358.2 325,2391.7999999999997</av:PointCollection>
                                                                   </scg:Dictionary>
                                                                 </sap:WorkflowViewStateService.ViewState>
-                                                                <Sequence DisplayName="Present unprocessed rows to user" sap:VirtualizedContainerService.HintSize="620,2832" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                                                                <Sequence DisplayName="Present unprocessed rows to user" sap:VirtualizedContainerService.HintSize="620,2888.8" sap2010:WorkflowViewState.IdRef="Sequence_33">
                                                                   <Sequence.Variables>
                                                                     <Variable x:TypeArguments="x:String" Name="strStockFormUnprocessed" />
                                                                     <Variable x:TypeArguments="x:String" Name="strStockNDOMSUnprocessed" />
@@ -997,7 +1005,7 @@
                                                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                                     </scg:Dictionary>
                                                                   </sap:WorkflowViewStateService.ViewState>
-                                                                  <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="586,56.8" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                                                                  <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="586,85.2" sap2010:WorkflowViewState.IdRef="CommentOut_2">
                                                                     <ui:CommentOut.Body>
                                                                       <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,197.2" sap2010:WorkflowViewState.IdRef="Sequence_43">
                                                                         <sap:WorkflowViewStateService.ViewState>
@@ -1042,7 +1050,7 @@
 "&lt;p&gt;"+strStockNDOMSUnprocessed+"&lt;/p&gt;"+
 "&lt;p&gt;If these stock are still relevant and should remain in NDOMS, please select 'Keep'.&lt;br&gt;"+
 "If the bot should remove these rows, please select 'Delete'.&lt;/p&gt;"+
-"&lt;p&gt;Once you are satisfied with your seleciton, please click 'Continue'. Alternatively, to process the rest of this case manually, please click 'Stop'.&lt;/p&gt;"]</InArgument>
+"&lt;p&gt;Once you are satisfied with your selection, please click 'Continue'. Alternatively, to process the rest of this case manually, please click 'Stop'.&lt;/p&gt;"]</InArgument>
                                                                     </Assign.Value>
                                                                   </Assign>
                                                                   <ufa:FormActivity CreateFormActivityFileName="{x:Null}" CreateFormActivityFilePath="{x:Null}" FormFieldsInputData="{x:Null}" FormFieldsOutputData="{x:Null}" IconPath="{x:Null}" TimeoutInSeconds="{x:Null}" WindowPositionLeft="{x:Null}" WindowPositionTop="{x:Null}" CreateFormId="df5dfef4-0aa4-4e3b-bfe0-aa2b77595120" DevTools="False" DisableMaximizeButton="False" DisableMinimizeButton="False" DisableSanitize="False" Dismissed="[boolDismissed]" DisplayName="Delete unprocessed rows?" EnableAccessibility="False" FormHeight="800" FormSchema="%[{&quot;label&quot;:&quot;HTML&quot;,&quot;attrs&quot;:[{&quot;attr&quot;:&quot;&quot;,&quot;value&quot;:&quot;&quot;}],&quot;content&quot;:&quot;{{data.PopupMessage}}&quot;,&quot;refreshOnChange&quot;:true,&quot;key&quot;:&quot;html&quot;,&quot;type&quot;:&quot;htmlelement&quot;,&quot;input&quot;:false,&quot;tableView&quot;:false},{&quot;label&quot;:&quot;Existing NDOMS stock rows&quot;,&quot;optionsLabelPosition&quot;:&quot;right&quot;,&quot;inline&quot;:false,&quot;tableView&quot;:false,&quot;values&quot;:[{&quot;label&quot;:&quot;Keep&quot;,&quot;value&quot;:&quot;keep&quot;,&quot;shortcut&quot;:&quot;&quot;},{&quot;label&quot;:&quot;Delete&quot;,&quot;value&quot;:&quot;delete&quot;,&quot;shortcut&quot;:&quot;&quot;}],&quot;key&quot;:&quot;KeepOrDelete&quot;,&quot;type&quot;:&quot;radio&quot;,&quot;input&quot;:true},{&quot;label&quot;:&quot;Container&quot;,&quot;customClass&quot;:&quot;box_continue&quot;,&quot;key&quot;:&quot;container1&quot;,&quot;type&quot;:&quot;container&quot;,&quot;input&quot;:true,&quot;tableView&quot;:false,&quot;components&quot;:[{&quot;label&quot;:&quot;Stop&quot;,&quot;theme&quot;:&quot;danger&quot;,&quot;leftIcon&quot;:&quot;fa fa-close&quot;,&quot;customClass&quot;:&quot;btn&quot;,&quot;tableView&quot;:false,&quot;key&quot;:&quot;no&quot;,&quot;custom&quot;:&quot;instance.emit('executeDoBlock', instance.component);&quot;,&quot;input&quot;:true,&quot;type&quot;:&quot;button&quot;,&quot;isResetData&quot;:false},{&quot;label&quot;:&quot;Continue&quot;,&quot;theme&quot;:&quot;success&quot;,&quot;leftIcon&quot;:&quot;fa fa-check&quot;,&quot;customClass&quot;:&quot;btn&quot;,&quot;tableView&quot;:false,&quot;key&quot;:&quot;continue&quot;,&quot;custom&quot;:&quot;instance.emit('executeDoBlock', instance.component);&quot;,&quot;input&quot;:true,&quot;type&quot;:&quot;button&quot;,&quot;isResetData&quot;:false}]}]" FormTheme="{}{&quot;Activities&quot;:[&quot;FORMS&quot;],&quot;Id&quot;:&quot;1642693326066&quot;,&quot;Name&quot;:&quot;Standard&quot;,&quot;BaseCss&quot;:&quot;../../assets/css/themes/uipath.bootstrap.min.css&quot;,&quot;ImageSrc&quot;:&quot;../../assets/themeicons/uipath.png&quot;,&quot;OverrideCssUrl&quot;:&quot;../../assets/css/themes/uipath.custom.css&quot;,&quot;UserStyleOverrides&quot;:&quot;body , h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {\n                      font-family : Calibri !important;\n                    }table, .btn, .form-control {\n                      font-size : 20px !important;\n                     }h1 {\n                      font-size : 42px !important;\n                    }h2 {\n                      font-size : 36px !important;\n                    }h3 {\n                      font-size : 30px !important;\n                    }h4 {\n                      font-size : 24px !important;\n                    }h5 {\n                      font-size : 20px !important;\n                    }h6 {\n                      font-size : 18px !important;\n                    }body {\n      background:  #ffffff !important;\n      font-size : 20px !important;\n      font-family : Calibri !important;\n      color : #000000 !important\n    } .panel-default {\n                        background:   !important;\n                        border-color :   !important;\n                      }\n                 .panel-default &gt; .panel-heading {\n                        background-color:  !important;\n                        color : #000000 !important\n                      }.btn-primary {\n                          background:  #ffffff !important;\n                          border-color:  #ffffff !important;\n                          color:  #000000 !important;\n                      } .btn-primary:hover {\n                          background:  #ffffff !important;\n                          color:  #000000 !important;\n                      } .btn-default {\n                        background:   !important;\n                        border-color:   !important;\n                        color:   !important;\n                      } .btn-default:hover {\n                        background:   !important;\n                        color:   !important;\n                      } &quot;,&quot;Properties&quot;:&quot;&quot;,&quot;IsCustomTheme&quot;:true,&quot;Version&quot;:1,&quot;ThemeVersion&quot;:1}" FormTitle="Unprocessed Stock" FormWidth="600" GenerateInputFields="False" sap:VirtualizedContainerService.HintSize="586,175.2" sap2010:WorkflowViewState.IdRef="FormActivity_2" IsReadOnly="False" LocalCSSFilePath="C:\Users\m1012882\OneDrive - Defra\UiPath\Poultry Registration\APHA-Poultry-Registrations\Assets\Generic\PausePoint.css" MaxColumnsForSchemaGeneration="6" RunDoBlockFirst="False" RunInIsolatedMode="False" SelectedButton="[strButtonSelected]" StartAsMinimized="False">
@@ -1064,7 +1072,7 @@
                                                                       </scg:Dictionary>
                                                                     </sap:WorkflowViewStateService.ViewState>
                                                                   </ufa:FormActivity>
-                                                                  <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="586,56.8" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                                                                  <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="586,85.2" sap2010:WorkflowViewState.IdRef="CommentOut_3">
                                                                     <ui:CommentOut.Body>
                                                                       <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,488.8" sap2010:WorkflowViewState.IdRef="Sequence_59">
                                                                         <sap:WorkflowViewStateService.ViewState>
@@ -1108,7 +1116,7 @@
                                                                       </Sequence>
                                                                     </If.Else>
                                                                   </If>
-                                                                  <If Condition="[strKeepOrDelete=&quot;Delete&quot;]" DisplayName="Delete rows?" sap:VirtualizedContainerService.HintSize="586,1272.4" sap2010:WorkflowViewState.IdRef="If_10">
+                                                                  <If Condition="[strKeepOrDelete.ToLower.Trim=&quot;delete&quot;]" DisplayName="Delete rows?" sap:VirtualizedContainerService.HintSize="586,1272.4" sap2010:WorkflowViewState.IdRef="If_10">
                                                                     <If.Then>
                                                                       <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="552,1019.6" sap2010:WorkflowViewState.IdRef="Sequence_62">
                                                                         <sap:WorkflowViewStateService.ViewState>
@@ -1759,7 +1767,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:MultipleAssign DisplayName="Scrape EXD644 values and store to dictionary" sap:VirtualizedContainerService.HintSize="513.6,305.6" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+          <ui:MultipleAssign DisplayName="Scrape EXD644 values and store to dictionary" sap:VirtualizedContainerService.HintSize="513.6,336.8" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
             <ui:MultipleAssign.AssignOperations>
               <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
@@ -1808,6 +1816,14 @@
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
                     <InArgument x:TypeArguments="x:String">[Regex.Match(strDocText,"(?s)(?&lt;=AIV No for zone\:).*?(?=JRF)").Value.Trim]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_59">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="x:String">[dictFormValues("Comments")]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="x:String">[Regex.Replace(dictFormValues("Comments"),"\s{2,}"," ")]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
               </scg:List>
@@ -1888,9 +1904,9 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:MultipleAssign sap2010:Annotation.AnnotationText="We construct a seperate &quot;strPausePointDateTime&quot; entry purely for presentation in the Pause Point and consistency across forms." DisplayName="Scrape EXD196 values and store to dictionary" sap:VirtualizedContainerService.HintSize="541.6,380.8" sap2010:WorkflowViewState.IdRef="MultipleAssign_6">
+          <ui:MultipleAssign sap2010:Annotation.AnnotationText="We construct a seperate &quot;strPausePointDateTime&quot; entry purely for presentation in the Pause Point and consistency across forms." DisplayName="Scrape EXD196 values and store to dictionary" sap:VirtualizedContainerService.HintSize="513.6,444" sap2010:WorkflowViewState.IdRef="MultipleAssign_6">
             <ui:MultipleAssign.AssignOperations>
-              <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
+              <scg:List x:TypeArguments="ui:AssignOperation" Capacity="16">
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_20">
                   <ui:AssignOperation.To>
                     <OutArgument x:TypeArguments="x:String">[dictFormValues("CPH")]</OutArgument>
@@ -1955,6 +1971,14 @@
                     <InArgument x:TypeArguments="x:String">[Regex.Match(strDocText,"(?s)(?&lt;=AIV of IP).*?(?=Report|triggering)").Value.Trim]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_60">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="x:String">[dictFormValues("Comments")]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="x:String">[Regex.Replace(dictFormValues("Comments"),"\s{2,}"," ")]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
               </scg:List>
             </ui:MultipleAssign.AssignOperations>
             <sap:WorkflowViewStateService.ViewState>
@@ -1963,13 +1987,13 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:MultipleAssign>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Read stock table 195, 196, 197 - Invoke Workflow File (Read stock table 195, 196, 197.xaml)" sap:VirtualizedContainerService.HintSize="541.6,114" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Process\Process Subflows\Read stock table 195, 196, 197.xaml">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Read stock table 195, 196, 197.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="513.6,146" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Process\Process Subflows\Read stock table 195, 196, 197.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <InArgument x:TypeArguments="x:String" x:Key="in_strDocText">[strDocText]</InArgument>
               <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtStockTable">[dtStockForm]</OutArgument>
             </ui:InvokeWorkflowFile.Arguments>
           </ui:InvokeWorkflowFile>
-          <Sequence DisplayName="TryParse date and time - EXD196" sap:VirtualizedContainerService.HintSize="541.6,643.2" sap2010:WorkflowViewState.IdRef="Sequence_17">
+          <Sequence DisplayName="TryParse date and time - EXD196" sap:VirtualizedContainerService.HintSize="513.6,535.2" sap2010:WorkflowViewState.IdRef="Sequence_17">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -2044,9 +2068,9 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:MultipleAssign sap2010:Annotation.AnnotationText="We construct a seperate &quot;VisitDateTime&quot; entry purely for presentation in the Pause Point and consistency across forms." DisplayName="Scrape EXD197 values and store to dictionary" sap:VirtualizedContainerService.HintSize="479.6,412.8" sap2010:WorkflowViewState.IdRef="MultipleAssign_7">
+          <ui:MultipleAssign sap2010:Annotation.AnnotationText="We construct a seperate &quot;VisitDateTime&quot; entry purely for presentation in the Pause Point and consistency across forms." DisplayName="Scrape EXD197 values and store to dictionary" sap:VirtualizedContainerService.HintSize="479.6,444" sap2010:WorkflowViewState.IdRef="MultipleAssign_7">
             <ui:MultipleAssign.AssignOperations>
-              <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
+              <scg:List x:TypeArguments="ui:AssignOperation" Capacity="16">
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_27">
                   <ui:AssignOperation.To>
                     <OutArgument x:TypeArguments="x:String">[dictFormValues("CPH")]</OutArgument>
@@ -2068,7 +2092,7 @@
                     <OutArgument x:TypeArguments="x:String">[dictFormValues("VetName")]</OutArgument>
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
-                    <InArgument x:TypeArguments="x:String">[Regex.Match(strDocText,"(?s)(?&lt;=Name in block).*?(?=letters)").Value.Trim]</InArgument>
+                    <InArgument x:TypeArguments="x:String">[Regex.Match(strDocText,"(?s)(?&lt;=Name in block letters).*?(?=Role)").Value.Trim]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_30">
@@ -2085,6 +2109,14 @@
                   </ui:AssignOperation.To>
                   <ui:AssignOperation.Value>
                     <InArgument x:TypeArguments="x:String">[Regex.Match(strDocText,"(?s)(?&lt;=Additional Comments\/instructions\:).*?(?=Form reviewed)").Value.Trim]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_57">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="x:String">[dictFormValues("Comments")]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="x:String">[Regex.Replace(dictFormValues("Comments"),"(?s)\s+"," ")]</InArgument>
                   </ui:AssignOperation.Value>
                 </ui:AssignOperation>
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_32">
@@ -2119,7 +2151,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:MultipleAssign>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Read stock table 195, 196, 197 - Invoke Workflow File (Read stock table 195, 196, 197.xaml)" sap:VirtualizedContainerService.HintSize="479.6,146" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Process\Process Subflows\Read stock table 195, 196, 197.xaml">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Read stock table 195, 196, 197.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="479.6,146" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Process\Process Subflows\Read stock table 195, 196, 197.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <InArgument x:TypeArguments="x:String" x:Key="in_strDocText">[strDocText]</InArgument>
               <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtStockTable">[dtStockForm]</OutArgument>
@@ -2210,13 +2242,18 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <Assign DisplayName="Get footer text from document" sap:VirtualizedContainerService.HintSize="436.8,114.4" sap2010:WorkflowViewState.IdRef="Assign_12">
+            <Assign sap2010:Annotation.AnnotationText="NOT single line flagged because it throws off the match for some reason. We want the footer which is on its own line anyway so no need to dot-all the full doc contents." DisplayName="Get footer text from document" sap:VirtualizedContainerService.HintSize="436.8,175.6" sap2010:WorkflowViewState.IdRef="Assign_12">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[strFormType]</OutArgument>
               </Assign.To>
               <Assign.Value>
-                <InArgument x:TypeArguments="x:String">[Regex.Match(strDocText,"(?s)EXD.*?OFFICIAL").Value]</InArgument>
+                <InArgument x:TypeArguments="x:String">[Regex.Match(strDocText,"EXD[0-9]{2,3}.*?OFFICIAL").Value]</InArgument>
               </Assign.Value>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
             </Assign>
             <Assign DisplayName="Get form type from footer" sap:VirtualizedContainerService.HintSize="436.8,105.6" sap2010:WorkflowViewState.IdRef="Assign_13">
               <Assign.To>
