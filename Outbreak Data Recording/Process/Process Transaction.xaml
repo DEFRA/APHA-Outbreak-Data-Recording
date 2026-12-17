@@ -310,7 +310,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
           </ui:MultipleAssign>
-          <TryCatch DisplayName="Try Catch - read 195 stock table" sap:VirtualizedContainerService.HintSize="513.6,221.2" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+          <TryCatch DisplayName="Try Catch - read 195 stock table" sap:VirtualizedContainerService.HintSize="513.6,379.2" sap2010:WorkflowViewState.IdRef="TryCatch_1">
             <TryCatch.Try>
               <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Read stock table 195, 196, 197.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="336.4,114" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Process\Process Subflows\Read stock table 195, 196, 197.xaml">
                 <ui:InvokeWorkflowFile.Arguments>
@@ -403,7 +403,7 @@
                 <av:PointCollection x:Key="ConnectorLocation">325,941.6999999999999 325,968.5</av:PointCollection>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Sequence sap2010:Annotation.AnnotationText="We keep the name &quot;Pause Point&quot; for ease and consistency, but this one is not on-off asset toggleable like the others. We always need the user to check if any scraped form data needs correcting." DisplayName="Pause Point 1" sap:VirtualizedContainerService.HintSize="604,3815.2" sap2010:WorkflowViewState.IdRef="Sequence_8">
+            <Sequence sap2010:Annotation.AnnotationText="We keep the name &quot;Pause Point&quot; for ease and consistency, but this one is not on-off asset toggleable like the others. We always need the user to check if any scraped form data needs correcting." DisplayName="Pause Point 1" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_8">
               <Sequence.Variables>
                 <Variable x:TypeArguments="sd:DataTable" Name="dtFormValues" />
               </Sequence.Variables>
@@ -455,7 +455,7 @@
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
                       </uix:NGoToUrl>
-                      <d:Editable_DataTable out_TableHTML="{x:Null}" DisplayName="PP1 - form values" sap:VirtualizedContainerService.HintSize="502,594.8" sap2010:WorkflowViewState.IdRef="Editable_DataTable_2" in_Body="[&quot;&lt;h1&gt;Form data correction - PLEASE READ CAREFULLY BEFORE CONTINUING&lt;/h1&gt;&quot;+&#xD;&#xA;&quot;&lt;p&gt;Please review the data scraped from the pdf form and correct any values where necessary.&lt;br&gt;&quot;+&#xD;&#xA;&quot;&lt;li&gt;&quot;+&#xD;&#xA;&quot;&lt;ul&gt;Please ensure the &lt;strong&gt;CPH&lt;/strong&gt; is in &lt;strong&gt;nn/nnn/nnnn&lt;/strong&gt; format&lt;/ul&gt;&quot;+&#xD;&#xA;&quot;&lt;ul&gt;Please ensure that the &lt;strong&gt;Disease Reference&lt;/strong&gt; is formatted to match its corresponding SharePoint folder, taking care to remove any extra spaces or symbols e.g. &lt;strong&gt;AIV2026 - 01&lt;/strong&gt;&lt;/ul&gt;&quot;+&#xD;&#xA;&quot;&lt;ul&gt;Please pay special attention to the &lt;strong&gt;VisitDate&lt;/strong&gt; and &lt;strong&gt;VisitTime&lt;/strong&gt; fields, correcting them to &lt;strong&gt;dd/MM/yyyy&lt;/strong&gt; and &lt;strong&gt;HH:mm&lt;/strong&gt; format, respectively&lt;/ul&gt;&quot;+&#xD;&#xA;&quot;&lt;/li&gt;&quot;+&#xD;&#xA;&quot;&lt;strong&gt;Failure to correct these fields will cause the robot to fail this transaction.&lt;/strong&gt;.&lt;br&gt;&quot;+&#xD;&#xA;&quot;Visit date and time as retrieved from pdf: &amp;ensp;&quot;+dictFormValues(&quot;VisitDateTime&quot;)+&quot;&lt;br&gt;&quot;+&#xD;&#xA;&quot;The PDF has also been opened in a browser window for your reference.&lt;/p&gt;&quot;+&#xD;&#xA;&quot;&lt;p&gt;Please note that data corrected here &lt;strong&gt;will not&lt;/strong&gt; be re-validated. Please ensure that formatting etc is correct before continuing.&quot;]" in_CSS_Path="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\Editable Standard Template.css&quot;]" in_FormHTMLPath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormRender.html&quot;]" in_FullReadOnly="False" in_ShowForm="True" in_TemplatePath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormCreatorTemplate.html&quot;]" in_WidthHeight="[{1000,700}]" in_booDeleteFormHTML="True" io_Table="[dtFormValues]">
+                      <d:Editable_DataTable out_TableHTML="{x:Null}" DisplayName="PP1 - form values" sap:VirtualizedContainerService.HintSize="502,594.8" sap2010:WorkflowViewState.IdRef="Editable_DataTable_2" in_Body="[&quot;&lt;h1&gt;Form data correction - PLEASE READ CAREFULLY BEFORE CONTINUING&lt;/h1&gt;&quot;+&#xA;&quot;&lt;p&gt;Please review the data scraped from the pdf form and correct any values where necessary.&lt;br&gt;&quot;+&#xA;&quot;&lt;li&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please ensure the &lt;strong&gt;CPH&lt;/strong&gt; is in &lt;strong&gt;nn/nnn/nnnn&lt;/strong&gt; format&lt;/ul&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please ensure that the &lt;strong&gt;Disease Reference&lt;/strong&gt; is formatted to match its corresponding SharePoint folder, taking care to remove any extra spaces or symbols e.g. &lt;strong&gt;AIV2026 - 01&lt;/strong&gt;&lt;/ul&gt;&quot;+&#xA;&quot;&lt;ul&gt;Please pay special attention to the &lt;strong&gt;VisitDate&lt;/strong&gt; and &lt;strong&gt;VisitTime&lt;/strong&gt; fields, correcting them to &lt;strong&gt;dd/MM/yyyy&lt;/strong&gt; and &lt;strong&gt;HH:mm&lt;/strong&gt; format, respectively&lt;/ul&gt;&quot;+&#xA;&quot;&lt;/li&gt;&quot;+&#xA;&quot;&lt;strong&gt;Failure to correct these fields will cause the robot to fail this transaction.&lt;/strong&gt;.&lt;br&gt;&quot;+&#xA;&quot;Visit date and time as retrieved from pdf: &amp;ensp;&quot;+dictFormValues(&quot;VisitDateTime&quot;)+&quot;&lt;br&gt;&quot;+&#xA;&quot;The PDF has also been opened in a browser window for your reference.&lt;/p&gt;&quot;+&#xA;&quot;&lt;p&gt;Please note that data corrected here &lt;strong&gt;will not&lt;/strong&gt; be re-validated. Please ensure that formatting etc is correct before continuing.&quot;]" in_CSS_Path="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\Editable Standard Template.css&quot;]" in_FormHTMLPath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormRender.html&quot;]" in_FullReadOnly="False" in_ShowForm="True" in_TemplatePath="[System.IO.Directory.GetCurrentDirectory + &quot;\Assets\FormCreatorTemplate.html&quot;]" in_WidthHeight="[{1000,700}]" in_booDeleteFormHTML="True" io_Table="[dtFormValues]">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -671,12 +671,20 @@
                                     <av:PointCollection x:Key="ConnectorLocation">325,1462.1999999999998 325,1492.1999999999998 321.6,1492.1999999999998 321.6,1515.3999999999999</av:PointCollection>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
-                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Edit NDOMS visit details" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Process\Process Subflows\Edit NDOMS visit details.xaml">
+                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Edit NDOMS visit details" sap:VirtualizedContainerService.HintSize="334,114" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Process\Process Subflows\Edit NDOMS visit details.xaml">
                                   <ui:InvokeWorkflowFile.Arguments>
-                                    <InArgument x:TypeArguments="x:String" x:Key="in_strVisitDate">[Date.Parse(dictFormValues("VisitDate"),CultureInfo.GetCultureInfo("en-GB")).ToString("yyyy-MM-dd")]</InArgument>
-                                    <InArgument x:TypeArguments="x:String" x:Key="in_strVisitTime">[dictFormValues("VisitTime")]</InArgument>
-                                    <InArgument x:TypeArguments="x:String" x:Key="in_strVetName">[dictFormValues("VetName")]</InArgument>
-                                    <InArgument x:TypeArguments="x:String" x:Key="in_strComments">[dictFormValues("Comments")]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="in_strVisitDate">
+                                      <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Date.Parse(dictFormValues(&quot;VisitDate&quot;),CultureInfo.GetCultureInfo(&quot;en-GB&quot;)).ToString(&quot;yyyy-MM-dd&quot;)" />
+                                    </InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="in_strVisitTime">
+                                      <VisualBasicValue x:TypeArguments="x:String" ExpressionText="dictFormValues(&quot;VisitTime&quot;)" />
+                                    </InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="in_strVetName">
+                                      <VisualBasicValue x:TypeArguments="x:String" ExpressionText="dictFormValues(&quot;VetName&quot;)" />
+                                    </InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="in_strComments">
+                                      <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Regex.Replace(dictFormValues(&quot;Comments&quot;),&quot;[\[\]\(\)\{\}]&quot;,&quot;&quot;)" />
+                                    </InArgument>
                                   </ui:InvokeWorkflowFile.Arguments>
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -824,7 +832,7 @@
                                                         <av:PointCollection x:Key="ConnectorLocation">260,2005 260,2035 325,2035 325,2058.6</av:PointCollection>
                                                       </scg:Dictionary>
                                                     </sap:WorkflowViewStateService.ViewState>
-                                                    <Sequence DisplayName="Susceptible stock" sap:VirtualizedContainerService.HintSize="536,1378.4" sap2010:WorkflowViewState.IdRef="Sequence_64">
+                                                    <Sequence DisplayName="Susceptible stock" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_64">
                                                       <sap:WorkflowViewStateService.ViewState>
                                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1026,7 +1034,7 @@
                                                                     <av:PointCollection x:Key="ConnectorLocation">265,2328.2 265,2358.2 325,2358.2 325,2391.7999999999997</av:PointCollection>
                                                                   </scg:Dictionary>
                                                                 </sap:WorkflowViewStateService.ViewState>
-                                                                <Sequence DisplayName="Present unprocessed rows to user" sap:VirtualizedContainerService.HintSize="620,2888.8" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                                                                <Sequence DisplayName="Present unprocessed rows to user" sap:VirtualizedContainerService.HintSize="110,70" sap2010:WorkflowViewState.IdRef="Sequence_33">
                                                                   <Sequence.Variables>
                                                                     <Variable x:TypeArguments="x:String" Name="strStockFormUnprocessed" />
                                                                     <Variable x:TypeArguments="x:String" Name="strStockNDOMSUnprocessed" />
