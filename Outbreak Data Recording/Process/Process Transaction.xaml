@@ -683,7 +683,7 @@
                                       <VisualBasicValue x:TypeArguments="x:String" ExpressionText="dictFormValues(&quot;VetName&quot;)" />
                                     </InArgument>
                                     <InArgument x:TypeArguments="x:String" x:Key="in_strComments">
-                                      <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Regex.Replace(dictFormValues(&quot;Comments&quot;),&quot;[\[\]\(\)]&quot;,&quot;&quot;)" />
+                                      <VisualBasicValue x:TypeArguments="x:String" ExpressionText="Regex.Replace(dictFormValues(&quot;Comments&quot;),&quot;[\[\]\(\)\{\}]&quot;,&quot;&quot;)" />
                                     </InArgument>
                                   </ui:InvokeWorkflowFile.Arguments>
                                   <sap:WorkflowViewStateService.ViewState>
